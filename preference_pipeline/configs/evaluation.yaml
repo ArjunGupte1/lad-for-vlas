@@ -1,0 +1,9 @@
+mission: chocolate_pudding_114
+seed: 9329
+num_starts: 10
+requery_llm: true  # Fresh per-case calls using the saved training rewrite config.
+# Every start gets all 26 nonempty axis/direction requests; one fresh wording per request (or catalog sampling with --no-requery-llm).
+max_state_attempts: 50
+settle_steps: 5
+camera_size: 256
+renderer: auto

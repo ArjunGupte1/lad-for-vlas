@@ -1,0 +1,962 @@
+\documentclass{article}
+
+% if you need to pass options to natbib, use, e.g.:
+%     \PassOptionsToPackage{numbers, compress}{natbib}
+% before loading neurips_2025
+
+% The authors should use one of these tracks.
+% Before accepting by the NeurIPS conference, select one of the options below.
+% 0. "default" for submission
+% \usepackage{neurips_2025}
+% the "default" option is equal to the "main" option, which is used for the Main Track with double-blind reviewing.
+% 1. "main" option is used for the Main Track
+% \usepackage[main]{neurips_2025}
+% 2. "position" option is used for the Position Paper Track
+%  \usepackage[position]{neurips_2025}
+% 3. "dandb" option is used for the Datasets & Benchmarks Track
+ % \usepackage[dandb]{neurips_2025}
+% 4. "creativeai" option is used for the Creative AI Track
+%  \usepackage[creativeai]{neurips_2025}
+% 5. "sglblindworkshop" option is used for the Workshop with single-blind reviewing
+ % \usepackage[sglblindworkshop]{neurips_2025}
+% 6. "dblblindworkshop" option is used for the Workshop with double-blind reviewing
+%  \usepackage[dblblindworkshop]{neurips_2025}
+
+% After being accepted, the authors should add "final" behind the track to compile a camera-ready version.
+% 1. Main Track
+% \usepackage[main, final]{neurips_2025}
+% 2. Position Paper Track
+%  \usepackage[position, final]{neurips_2025}
+% 3. Datasets & Benchmarks Track
+ % \usepackage[dandb, final]{neurips_2025}
+% 4. Creative AI Track
+%  \usepackage[creativeai, final]{neurips_2025}
+% 5. Workshop with single-blind reviewing
+%  \usepackage[sglblindworkshop, final]{neurips_2025}
+% 6. Workshop with double-blind reviewing
+%  \usepackage[dblblindworkshop, final]{neurips_2025}
+% Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote.
+% For workshops (5., 6.), the authors should add the name of the workshop, "\workshoptitle" command is used to set the workshop title.
+% \workshoptitle{WORKSHOP TITLE}
+
+% "preprint" option is used for arXiv or other preprint submissions
+\usepackage[preprint]{neurips_2025}
+
+% to avoid loading the natbib package, add option nonatbib:
+%    \usepackage[nonatbib]{neurips_2025}
+
+\usepackage[utf8]{inputenc} % allow utf-8 input
+\usepackage[T1]{fontenc}    % use 8-bit T1 fonts
+\usepackage{hyperref}       % hyperlinks
+\usepackage{url}            % simple URL typesetting
+\usepackage{booktabs}       % professional-quality tables
+\usepackage{amsfonts}       % blackboard math symbols
+\usepackage{nicefrac}       % compact symbols for 1/2, etc.
+\usepackage{amsmath}
+\usepackage{microtype}      % microtypography
+\usepackage{xcolor}         % colors
+\usepackage{graphicx}
+
+% Note. For the workshop paper template, both \title{} and \workshoptitle{} are required, with the former indicating the paper title shown in the title and the latter indicating the workshop title displayed in the footnote. 
+\title{LAD: Language-Conditioned Action Distillation for Steering Vision-Language-Action Models with Natural-Language Preferences}
+
+
+% The \author macro works with any number of authors. There are two commands
+% used to separate the names and addresses of multiple authors: \And and \AND.
+%
+% Using \And between authors leaves it to LaTeX to determine where to break the
+% lines. Using \AND forces a line break at that point. So, if LaTeX puts 3 of 4
+% authors names on the first line, and the last on the second line, try using
+% \AND instead of \And before the third author name.
+
+
+\author{%
+  Sudhanshu Agrawal\\
+  Department of Computer Science\\
+  Stanford University\\
+  Stanford, CA 94305 \\
+  \texttt{sudhagra@stanford.edu} \\
+  \And
+  Arjun Gupte\\
+  Department of Computer Science\\
+  Stanford University\\
+  Stanford, CA 94305 \\
+  \texttt{arjgupte@stanford.edu} \\
+  \AND
+  Joseph Tennyson\\
+  Department of Computer Science\\
+  Stanford University\\
+  Stanford, CA 94305 \\
+  \texttt{jtenny@stanford.edu} \\
+}
+
+\newcommand{\SA}[1]{\textcolor{red}{SA: #1}}
+\begin{document}
+
+\maketitle
+
+
+\begin{abstract}
+Vision-language-action models (VLAs) should allow users to express not only
+what task they want performed, but also how they want it performed.
+A user's request may express preferences along several axes: for example,
+carrying an object quickly while keeping it close to the table. Following
+such a request requires the policy to infer the intended preference axes
+and satisfy them jointly while completing the task. Existing approaches
+support multi-axis preference learning but require users to specify
+numerical targets for each axis rather than the natural language one would
+expect in human-robot interaction. To address this, we introduce
+Language-conditioned Action Distillation (LAD), a post-training stage that
+adapts such policies to follow preferences expressed in natural language.
+Using 1,092 successful LIBERO-PeRM demonstrations, we train a $\pi_{0.5}$
+teacher VLA conditioned on numerical targets for speed, acceleration,
+and transport height. LAD trains a student to imitate the teacher's
+actions given the same observations and corresponding natural-language
+requests. Across 26 requests and ten held-out starting states, $\pi_{\text{LAD}}$
+achieves a preference satisfaction score of $41.15$, outperforming both
+the LIBERO-PeRM $\pi_{0.5}$ policy ($28.73$) and the teacher prompted
+directly in English ($14.21$), while maintaining $94.23\%$ task success. Code available at \url{https://github.com/ArjunGupte1/lad-for-vlas.git}.
+\end{abstract}
+
+
+%========================================================
+
+
+\section{Introduction}
+Beyond completing a task, robots must understand how humans want it
+performed and adapt as preferences change. Although vision-language-action
+models (VLAs) accept natural-language instructions, translating human
+preferences into robot actions remains challenging. Existing preference
+learning approaches use human/AI-annotated trajectory comparisons
+\cite{hwang2024promptable, jian2025lapp}, ratings of trajectory attributes
+\cite{torne2026freeform}, and feedback from foundation models
+\cite{wang2024rlvlmf}. However, these approaches do not necessarily
+provide an intuitive interface at inference time, particularly when
+users must translate preferences into numerical targets. This motivates
+two research questions: can robots follow multiple preferences expressed
+in natural language, and can natural-language conditioning preserve
+the behavioral control offered by numerical conditioning?
+
+To answer these questions, we propose LAD: Language-conditioned Action Distillation, a post-training stage that teaches VLAs to follow natural-language preferences. While LAD is a generally applicable VLA distillation approach, in this work, we specifically use it to augment Freeform Preference Learning (FPL) \cite{torne2026freeform}, which trains a VLA to follow numerical preferences, so it can follow natural-language preferences.
+
+We post-train the $\pi_{0.5}$ VLA \cite{intelligence2025pi_} on a single
+simulated LIBERO-PeRM task \cite{li2026liberoperm}: \textit{pick up the
+chocolate pudding and place it in the basket}, across various initial
+configurations and three preference axes: speed, acceleration, and height.
+We generate trajectories and label them using simulator metrics, forming
+a synthetic dataset for reward model training and VLA fine-tuning.
+Following FPL \cite{torne2026freeform}, we train a reward model on per-axis
+pairwise trajectory comparisons using a Bradley--Terry loss and fine-tune
+$\pi_{0.5}$ through behavior cloning conditioned on the learned reward
+scores. We also use \texttt{gpt-6-luna} to generate natural-language
+preference prompts for trajectory comparisons. Finally, we fine-tune
+the FPL-trained VLA using LAD to enable multi-axis preference steering
+through natural-language instructions.
+
+
+%========================================================
+
+
+\section{Related Work}
+\textbf{Multi-Axis Preference Learning.}
+One way to make a robot steerable is to learn distinct behavioral attributes that a user can adjust. Guan et al.\ learn these attributes from behavior clips, allowing users to request changes through a symbolic interface, such as increasing movement speed~\cite{guan2023relative}. In navigation, Promptable Behaviors uses an LLM to translate a natural-language request into weights over predefined objectives, which then condition a multi-objective policy~\cite{hwang2024promptable}. Freeform Preference Learning (FPL) lets humans define the preference axes and learns an axis-conditioned reward model from pairwise trajectory comparisons. But steering the resulting policy at test time still requires a numerical target for each requested axis~\cite{torne2026freeform}.
+
+\textbf{Steering Robot Behavior with Natural Language.}
+Yang et al.\ learn a shared representation of language and trajectories to refine an existing trajectory from comparative feedback which is relevant in settings where a user can first observe a behavior and then describe how to change it~\cite{yang2025trajectory}. LangWBC distills a motion-tracking teacher into a language-conditioned humanoid controller, focusing on generating motion described by a command~\cite{shao2025langwbc}. In manipulation, LIBERO-PeRM evaluates task completion and preference satisfaction separately and finds that VLAs still struggle to combine preferences expressed in language~\cite{li2026liberoperm}. LAD builds on these directions by distilling a teacher's existing multi-axis preference control into a manipulation policy that can understand the task and the user's preferences together as a single natural-language request.
+
+
+%========================================================
+
+
+
+\section{Methods}
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=1.0\linewidth]{figures/method_figure.pdf}
+    \caption{\textbf{Overview of our method.}
+    \textbf{Left:} We generate demonstrations that vary in speed, acceleration, and height, label trajectory pairs per axis to form $\mathcal{P}$, and use an LLM to rewrite preferences into natural language $\mathcal{P}'$.
+    \textbf{Center:} FPL trains a reward model on $\mathcal{P}$ and fine-tunes $\pi_{0.5}$ on its scores, so preferences must be given as numbers.
+    \textbf{Right:} LAD distills the frozen $\pi_{\text{FPL Numeric}}$ into a student $\pi_{\text{LAD}}$ that learns to be steered with preferences expressed in natural language.}
+    \label{fig:method}
+\end{figure}
+
+\subsection{Dataset Generation}
+
+For the LIBERO-PeRM chocolate pudding task, we generate demonstrations 
+spanning three preference axes: speed, acceleration, and transport height. 
+We construct two forms of supervision: pairwise comparisons with per-axis 
+labels and comparisons with a single overall label conditioned on a 
+natural-language request.
+
+
+\subsubsection{Trajectory Generation}
+
+Let $\tau=(o_{1:T},a_{1:T})$ denote a trajectory of observations and
+actions over $T$ control steps, and let $\ell_k$ denote the $k$th
+preference axis, where $k\in\{1,\ldots,K\}$. We consider three axes:
+speed, acceleration, and transport height.
+
+We generate demonstrations using LIBERO-PeRM's motion planner by varying
+its speed scale, acceleration limit, and transport-height offset.
+For each initial state, sampled by varying object placements within
+the fixed task layout, we construct a grid of four levels per parameter,
+yielding $4^3=64$ preference combinations, including a default
+configuration. Executing these combinations from the same initial state
+controls for differences in object placements during pairwise comparisons.
+Across 20 initial states, we obtain 1,092 successful trajectories:
+16 complete grids of 64 trajectories and four partial grids of 17
+trajectories each.
+
+For each axis $\ell_k$, we compute a trajectory metric $m_k(\tau)$
+using LIBERO-PeRM's metric implementations. Speed is measured by the
+number of control steps until task success, acceleration by the 95th
+percentile of end-effector acceleration ($\mathrm{m/step^2}$), and
+transport height by the maximum end-effector height relative to the
+robot base during lateral motion (m). We construct preference labels
+from these measured metrics rather than the planner parameters.
+
+\subsubsection{Axis-Labeled FPL Dataset}
+
+We compare every unordered pair of successful trajectories from the
+same initial state, forming
+\[
+\mathcal{P}=\{(\tau_i,\tau_j,y_{1:K})\},
+\qquad y_k\in\{0,\tfrac{1}{2},1\}.
+\]
+Labels are oriented toward faster execution, higher acceleration,
+and greater transport height. Defining
+\[
+\Delta_k=s_k[m_k(\tau_i)-m_k(\tau_j)],
+\qquad
+(s_{\mathrm{speed}},s_{\mathrm{acceleration}},s_{\mathrm{height}})
+=(-1,1,1),
+\]
+we assign
+\[
+y_k=
+\begin{cases}
+1, & \Delta_k>\delta_k,\\
+\tfrac{1}{2}, & |\Delta_k|\leq\delta_k,\\
+0, & \Delta_k<-\delta_k.
+\end{cases}
+\]
+The threshold $\delta_k$ treats small metric differences as equivalent.
+We scale it to the observed spread of each axis:
+\[
+\delta_k=\frac{10}{68}
+\left[Q_{84}(m_k)-Q_{16}(m_k)\right],
+\]
+where $Q_p$ denotes the empirical $p$th percentile. This gives thresholds
+of 7.5 steps, $3.101\times10^{-4}\,\mathrm{m/step^2}$, and
+$0.02696\,\mathrm{m}$ for speed, acceleration, and height, respectively.
+The percentiles were computed over all demonstrations. The dataset contains 32,800 pairs. We split by initial state: yielding 26,752/4,032/2,016
+training/validation/test pairs.
+
+\subsubsection{Natural-Language Preference Dataset}
+
+We extend the FPL dataset $\mathcal{P}$ to construct a natural-language
+preference dataset $\mathcal{P}'$, replacing per-axis labels with a single
+overall comparison label conditioned on a generated instruction.
+We reuse the same demonstrations and tie thresholds, reversing the
+axis labels when the opposite behavior is requested. For example,
+$y_{\mathrm{speed}}=1$ favors faster execution, while
+$1-y_{\mathrm{speed}}$ favors slower execution.
+
+A trajectory wins if it is preferred on at least one requested axis
+and preferred or tied on all others. We assign $y=1$ when $\tau_i$
+wins, $y=0$ when $\tau_j$ wins, and $y=\tfrac{1}{2}$ when all
+requested axes tie. For each pair in $\mathcal{P}$, we apply this rule
+to all $3^3-1=26$ preference combinations, where each axis can be
+higher, lower, or unspecified. We retain comparisons with a consistent
+winner or an overall tie, excluding those with different winners
+across requested axes. Each retained combination forms a separate
+training example.
+
+We use \texttt{gpt-6-luna} to combine the task and requested preferences
+into a natural-language instruction $x$, providing synonyms in the
+system prompt to encourage linguistic diversity while preserving the
+intended behaviors. The resulting catalog contains 931 preference-conditioned
+instructions and one task-only instruction. For each retained comparison,
+we sample a compatible instruction, forming
+\[
+\mathcal{P}'=\{(x,\tau_i,\tau_j,y)\},
+\qquad y\in\{0,\tfrac{1}{2},1\}.
+\]
+
+
+
+% \begin{figure}[htbp]
+%     \centering
+%     \includegraphics[width=0.75\linewidth]{figures/dpo-robot-pref-method-flow.pdf}
+%     \caption{Pipeline for natural-language preference learning.}
+%     \label{fig:method-flow}
+% \end{figure}
+
+
+
+\subsection{Baseline FPL Training}
+
+Following FPL \citep{torne2026freeform}, we first train an
+axis-conditioned reward model $r_\phi(\tau\mid\ell_k)$ on
+$\mathcal{P}$ using Bradley--Terry cross-entropy:
+\begin{align}
+p_k
+&=
+\sigma\!\left(
+r_\phi(\tau_i\mid\ell_k)
+-
+r_\phi(\tau_j\mid\ell_k)
+\right),\\
+\mathcal{L}_{\mathrm{RM}}
+&=
+-\mathbb{E}_{\mathcal{P}}
+\frac{1}{K}\sum_{k=1}^{K}
+\left[
+y_k\log p_k+(1-y_k)\log(1-p_k)
+\right].
+\end{align}
+Ties are included as soft targets with $y_k=\tfrac{1}{2}$.
+We then fine-tune a $\pi_{0.5}$ policy, denoted
+$\pi_{\text{FPL Numeric}}$, by behavior cloning conditioned on the task and
+the demonstrated trajectory's learned rewards. We standardize each
+axis's reward and round it to one decimal place, obtaining $z_k(\tau)$.
+The conditioning text, denoted $c_z$, is a
+\emph{score-dictionary prompt}: the task followed by
+\texttt{key:value} pairs identifying the axes and their standardized
+reward scores. For example:
+\begin{quote}
+Pick up the chocolate pudding and place it in the basket,
+speed: 0.3, acceleration: -0.4, height: 0.1.
+\end{quote}
+During training, these scores describe the demonstrated behavior;
+at inference, they specify desired behavior. They are learned reward
+targets, not raw simulator measurements or planner settings.
+The recorded run computed normalization statistics over all 1,092
+expert trajectories.
+
+The policy uses the flow-matching behavior-cloning objective
+\[
+\mathcal{L}_{\mathrm{FPL}}
+=
+\mathbb{E}_{\tau,t,\epsilon,s}
+\left\|
+v_\theta\!\left(
+s\epsilon+(1-s)A_t,\ s,\ o_t,\ c_z
+\right)
+-
+(\epsilon-A_t)
+\right\|^2,
+\]
+where $A_t$ is a chunk of the next $H=16$ expert actions,
+$\epsilon\sim\mathcal{N}(0,I)$ is noise, $s$ is the sampled flow time,
+and $v_\theta$ is the predicted velocity field. The loss is averaged
+over the seven physical action dimensions. The policy receives
+agent-view and wrist images, the joint/gripper state, and $c_z$,
+and is fine-tuned using low-rank adapters.
+
+\subsection{Enabling Natural Language Steering at Test Time}
+\subsubsection{Early Explorations with DPO}
+
+At test time, $\pi_{\text{FPL Numeric}}$ requires human preferences
+to be specified as numerical targets. Requiring users to decompose
+their preferences into distinct axes with numeric values is impractical for real-world interactions, where
+preferences are more naturally expressed in free-form language.
+
+To address this, we first explored fine-tuning $\pi_{\text{FPL Numeric}}$
+on $\mathcal{P}'$ using DPO, motivated by FPL's success with
+Bradley--Terry. While DPO works well for autoregressive models with
+known token probabilities, $\pi_{0.5}$ is a flow-matching VLA that
+predicts velocity vectors to transform noisy action chunks into
+denoised actions. Computing exact action chunk log-likelihoods requires
+integrating a probability-flow ordinary differential equation, which
+is computationally expensive. We therefore adopted the approach of
+CrossVLA \cite{liu2026crossvla}.
+
+For a trajectory $\tau$ with instruction $x$, we sampled $C$ action
+chunks, where $A_c$ denotes the $c$th chunk and $o_c$ its initial
+observation. For each chunk, we sampled Gaussian noise
+$\epsilon_c \sim \mathcal{N}(0,I)$ and flow time $s_c$, yielding
+the noisy chunk $\widetilde{A}_c=(1-s_c)A_c+s_c\epsilon_c$ and
+target velocity $\epsilon_c-A_c$. The trainable and frozen reference
+policies, both initialized from $\pi_{\text{FPL Numeric}}$, were
+evaluated using identical chunks, noise, and flow-time samples.
+The trajectory-level error and reference-relative score were
+\begin{align}
+    e_\theta(\tau \mid x)
+    &= \frac{1}{CHd}\sum_{c=1}^{C}
+    \left\|
+        v_\theta(\widetilde{A}_c, s_c, o_c, x)
+        - (\epsilon_c - A_c)
+    \right\|_2^2 \\
+    \rho_\theta(\tau \mid x)
+    &= \beta\bigl[e_{\mathrm{ref}}(\tau \mid x)
+        - e_\theta(\tau \mid x)\bigr].
+\end{align}
+Here, $H$ is the chunk horizon and $d$ is the action dimension,
+with $1/(CHd)$ averaging the squared velocity errors across all
+chunks and action dimensions. A positive $\rho_\theta(\tau\mid x)$
+indicates lower prediction error than the frozen reference.
+For a preferred trajectory $\tau_w$ and a rejected trajectory
+$\tau_l$, we minimized
+\begin{equation}
+    \mathcal{L}_{\mathrm{DPO}}(\theta)
+    = -\mathbb{E}_{(x,\tau_w,\tau_l)\sim\mathcal{P}'}
+    \left[\log \sigma\!\left(
+        \rho_\theta(\tau_w \mid x)-\rho_\theta(\tau_l \mid x)
+    \right)\right].
+\end{equation}
+
+Increasing prediction error on $\tau_l$ lowers its score
+$\rho_\theta(\tau_l\mid x)$ and can therefore reduce the pairwise
+loss without improving predictions on $\tau_w$. We also evaluated
+a variant that directly penalizes flow-matching error on the
+preferred trajectory:
+\begin{equation}
+    \mathcal{L}(\theta)
+    = \mathcal{L}_{\mathrm{DPO}}(\theta)
+    + \lambda\,
+    \mathbb{E}_{(x,\tau_w,\tau_l)\sim\mathcal{P}'}
+    \bigl[e_\theta(\tau_w\mid x)\bigr],
+\end{equation}
+where $\lambda$ weights the preferred-trajectory imitation term.
+
+Our experiments demonstrated the challenges of applying DPO to
+flow-matching VLAs, as also noted in recent work
+\cite{liu2026crossvla, wu2026flowpro, rho2026prefpi}.
+In one experiment with base $\pi_{0.5}$, the DPO margin increased
+even as velocity predictions became less accurate on both action
+chunks, because error increased more on the rejected chunk.
+Adding the regularization term still resulted in correct rankings
+on only 3 of 16 fresh samples.
+
+\subsubsection{Pivoting to Teacher Distillation for Natural-Language Steering}
+The DPO experiments motivated us to pivot to teacher-student distillation. As shown in Figure~\ref{fig:method}, we introduce Language-conditioned Action Distillation (LAD), a post-training stage where the student VLA learns to produce the same actions as the frozen teacher $\pi_{\text{FPL Numeric}}$, but now conditioned on natural-language preferences stated in the prompt. The teacher and student both receive the same robot observation and task, with the preference expressed as numeric targets for the teacher and as natural language for the student. We initialize the student from the same FPL checkpoint.
+
+We sample observations from different stages of recorded trajectories, including grasping, transport, and placement. Each observation $o$ serves as a starting point from which the frozen FPL teacher generates its own next $H$ actions. For the same observation and task instruction $q$, we prompt the teacher with different numeric preference vectors $r$ that specify targets for speed, acceleration, and transport height. Each query produces an action chunk
+
+\begin{equation}
+    A^\star = \operatorname{Sample}_{\pi_{\text{FPL Numeric}}}(o,q,r;z)
+\end{equation}
+
+where $z$ is the initial Gaussian noise used by the flow-matching sampler. We hold $z$ fixed across queries given the same observation, and only the preference vector $r$ is varied.
+
+For each generated chunk, we select an English instruction $x$ from the prompt catalog that expresses the task $q$ and the preferences $r$. We store these triplets to create training examples $(o,x,A^\star)$. This lets the student learn to reproduce the teacher's action chunks given the same observation, but with preferences expressed in natural language.
+
+We then train the student using the standard flow-matching objective with the teacher-generated chunk $A^\star$ as the ground truth. For a sampled flow time $s$ and training noise $\epsilon\sim\mathcal{N}(0,I)$, we produce
+
+$\widetilde{A}^\star=(1-s)A^\star+s\epsilon$ and minimize
+\begin{equation}
+    \mathcal{L}_{\mathrm{LAD}}(\theta)
+    =
+    \mathbb{E}_{(o,x,A^\star),\,s,\,\epsilon}
+    \left[
+        \frac{1}{Hd}
+        \left\|
+            v_\theta(\widetilde{A}^\star,s,o,x)
+            -(\epsilon-A^\star)
+        \right\|_2^2
+    \right].
+\end{equation}
+
+During training, we use LoRA and update only the language backbone parameters while keeping the vision backbone and action expert frozen, yielding the trained policy $\pi_{\text{LAD}}$.
+
+
+%========================================================
+
+
+\section{Experimental Setup}
+
+
+\subsection{Training Configuration}
+Detailed training configurations and hyperparameters are provided in
+Appendix~\ref{app:training}.
+
+
+\subsection{Models}
+
+We compare four policy and preference-conditioning combinations:
+\noindent\textbf{Base $\pi_{0.5}$:}
+The released LIBERO-finetuned $\pi_{0.5}$ policy conditioned on
+English instructions, without additional preference training.
+\noindent\textbf{$\pi_{\text{FPL English}}$:}
+The frozen FPL policy conditioned on English instructions, testing
+whether numerical preference training transfers to natural-language
+conditioning without further adaptation.
+\noindent\textbf{$\pi_{\text{LAD}}$:}
+The policy trained through behavior cloning to imitate the
+numerically conditioned FPL teacher under English preference
+instructions.
+\noindent\textbf{$\pi_{\text{FPL Numeric}}$:}
+The frozen FPL policy conditioned directly on numerical preference
+targets. It shares the same policy weights as $\pi_{\text{FPL English}}$ and
+serves as an oracle for our evaluation dataset by receiving the
+intended preferences directly, bypassing natural-language
+interpretation.
+
+\paragraph{Numerical Preference Targets.}
+To translate requested preferences into numerical targets for
+$\pi_{\text{FPL Numeric}}$, we compute the 5th and 95th percentiles
+of the standardized reward scores for each axis across the 900
+training trajectories. These percentiles serve as targets for lower
+and higher preferences, respectively: $-1.8/1.6$ for speed,
+$-1.3/2.1$ for acceleration, and $-1.3/1.4$ for transport height.
+Unrequested axes receive zero, the mean of the standardized reward
+distribution. For example, ``move fast but accelerate gently''
+corresponds to speed $1.6$, acceleration $-1.3$, and height $0$.
+
+\subsection{Evaluation Setup}
+
+We evaluate all four model configurations on the chocolate-pudding
+task across ten unseen initial states. For each initial state,
+we consider all $3^3-1=26$ nonempty preference combinations, where
+each axis can be requested in either direction or left unspecified.
+Using the same language-generation procedure as in training, we
+generate a new natural-language instruction for each initial
+state and preference combination, yielding 260 evaluation cases.
+Each model configuration executes one rollout per evaluation case,
+yielding 1,040 rollouts in total. \paragraph{Preference Groups.}
+To evaluate preference following across different combinations
+of preferences, we partition the evaluation cases into three groups:
+\noindent\textbf{Single-Axis:}
+Requests specifying a single preference, yielding six combinations
+per initial state and 60 evaluation episodes per model.
+\noindent\textbf{Multi-Axis:}
+Requests specifying two or three preferences without identified
+conflicts, yielding ten combinations per initial state and 100
+evaluation episodes per model.
+\noindent\textbf{Conflicting:}
+Requests containing at least one combination associated with a
+behavioral tradeoff in the expert trajectories: slow execution
+with high acceleration, fast execution with low acceleration,
+slow execution with low transport height, or fast execution
+with high transport height. This group contains ten combinations
+per initial state and 100 evaluation episodes per model.\paragraph{Rollout Configuration.}
+All evaluations use L40S GPUs, a maximum episode length of 600
+actions, and ten flow-integration steps. $\pi_{\text{FPL English}}$, $\pi_{\text{LAD}}$,
+and $\pi_{\text{FPL Numeric}}$ execute eight actions before predicting
+the next action chunk, while Base $\pi_{0.5}$ executes five.
+Initial states are sampled with seed 9329, and policy noise uses
+master seed 0. Each evaluation case is executed once only.
+
+\subsection{Evaluation Metrics}
+
+We evaluate task success and preference satisfaction, measuring
+the percentage of completed tasks and the extent to which the
+resulting trajectories satisfy the requested preferences,
+respectively. Preference satisfaction is computed using the raw trajectory
+metrics $m_k(\tau)$.
+For each axis, we select trajectories generated at the lowest and
+highest planner settings, holding the other parameters at their
+defaults. For each setting, we pool trajectories across all initial
+states and compute the median raw metric as the reference point.
+
+Given a requested preference along axis $\ell_k$, let $t_k$ and
+$b_k$ denote the reference points in the desired and opposite
+directions, respectively. We define normalized preference progress as
+\[
+q_k(\tau)=
+\operatorname{clip}\!\left(
+\frac{m_k(\tau)-b_k}{t_k-b_k},0,1
+\right).
+\]
+For example, a request for faster execution uses $t_k=158$ and
+$b_k=212$ control steps, with the assignments reversed for slower
+execution. We discretize this progress into four satisfaction levels:
+\[
+d(q)=
+\begin{cases}
+0, & q<0.50,\\
+0.25, & 0.50\leq q<0.75,\\
+0.50, & 0.75\leq q<0.95,\\
+1, & q\geq0.95.
+\end{cases}
+\]
+
+Our primary metric averages satisfaction across requested axes
+and evaluation episodes, assigning zero credit to failed tasks:
+\[
+P_{\mathrm{disc}}
+=
+\frac{100}{N}\sum_{i=1}^{N}
+\mathbb{I}[\mathrm{success}_i]
+\frac{1}{|S_i|}
+\sum_{k\in S_i}d(q_k(\tau_i)),
+\]
+where $N$ is the number of evaluation episodes and $S_i$ is the
+set of requested axes in episode $i$. We report all evaluation results as mean $\pm$ one standard
+error across the ten initial states, averaging over requests
+within each state. 
+
+\section{Results}
+
+\subsection{Overall Preference Following}
+
+Table~\ref{tab:overall} compares task success and preference
+satisfaction across the four models. $\pi_{\text{LAD}}$ achieves a
+discrete preference satisfaction score of 41.15, outperforming
+both Base $\pi_{0.5}$ (28.73) and $\pi_{\text{FPL English}}$ (14.21). 
+
+\begin{table}[htbp]
+\centering
+\caption{Overall evaluation across 260 episodes per model.
+Values are reported as mean $\pm$ one standard error across ten
+initial states. Preference satisfaction is measured on a
+0--100 scale, with failed tasks receiving zero credit.}
+\label{tab:overall}
+\begin{tabular}{lrr}
+\toprule
+Model & Task Success (\%) & Preference Satisfaction\\
+\midrule
+Base $\pi_{0.5}$
+& $100.00\pm0.00$ & $28.73\pm0.82$\\
+$\pi_{\text{FPL English}}$
+& $99.62\pm0.38$ & $14.21\pm0.66$\\
+$\pi_{\text{LAD}}$ (ours)
+& $94.23\pm1.43$ & $41.15\pm1.05$\\
+$\pi_{\text{FPL Numeric}}$
+& $97.31\pm0.82$ & $58.30\pm1.00$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The improvement in preference satisfaction comes at the cost
+of task reliability, with $\pi_{\text{LAD}}$ completing 245 of 260
+episodes compared with 259 for $\pi_{\text{FPL English}}$. Base $\pi_{0.5}$ achieves
+perfect task success but lower preference satisfaction than
+$\pi_{\text{LAD}}$. 
+
+$\pi_{\text{FPL Numeric}}$ achieves the highest preference satisfaction,
+exceeding $\pi_{\text{LAD}}$ by $17.15\pm1.68$ points in the discrete score. 
+Here, natural language poses a challenging medium that pure numeric
+preferences may neglect. 
+
+\subsection{Compositional and Conflicting Preferences}
+
+Figure~\ref{fig:groups} compares preference satisfaction across
+the three request groups. $\pi_{\mathrm{LAD}}$ outperforms
+both Base $\pi_{0.5}$ and $\pi_{\mathrm{FPL}}$ English in
+every group, while $\pi_{\text{FPL Numeric}}$ achieves the highest preference satisfaction overall. 
+\begin{figure}[t]
+    \centering
+    \includegraphics[width=\linewidth]{figures/group.pdf}
+    \caption{\textbf{Preference satisfaction by request group.}
+    Discrete satisfaction is averaged over requested axes on a
+    0--100 scale. 
+    Bars show means and error bars indicate $\pm1$ standard
+    errors.}
+    \label{fig:groups}
+\end{figure}
+For $\pi_{\text{LAD}}$, single-axis requests are the easiest to
+satisfy, followed by nonconflicting multi-axis requests and
+then conflicting requests. This suggests that composing
+multiple preferences introduces additional challenges,
+particularly when the requested behaviors compete. Conflicting preferences remain challenging even under direct
+numerical conditioning. Despite completing every conflicting
+episode, $\pi_{\text{FPL Numeric}}$ achieves a satisfaction score
+of 48.50, compared with 65.33 for nonconflicting multi-axis
+requests. This suggests that the difficulty of resolving
+competing preferences extends beyond language interpretation.
+
+% \section{Results}
+% We report the preference statistics of the generated trajectory dataset, the accuracy of the reward model, the preference satisfaction of the score-conditioned policy $\pi_{\text{FPL}}$, and the DPO-trained policy $\pi_\theta$.
+
+% \subsection{Trajectory Dataset}
+% Table \ref{tab:dataset} summarizes the raw metrics of the 1,092 trajectories and the per-axis labels of the 32,800 trajectory pairs (26,752 / 4,032 / 2,016 train / validation / test). The grid spreads every axis widely, and 76--84\% of the pairs are decided on each axis, with a median gap of 3.7--4.2 tie thresholds.
+
+% \begin{table}[htbp]
+%     \centering
+%     \caption{Raw metrics of the trajectories (speed: steps until success; acceleration: 95th-percentile end-effector acceleration; height: maximum end-effector height during lateral moves) and per-axis labels of the trajectory pairs.}
+%     \label{tab:dataset}
+%     \begin{tabular}{lccc}
+%         \toprule
+%         & speed (steps $\downarrow$) & acceleration ($10^{-3}$ $\uparrow$) & height (m $\uparrow$) \\
+%         \midrule
+%         min / median / max & 153 / 194 / 265 & 0.87 / 2.40 / 5.58 & .245 / .315 / .439 \\
+%         16th / 84th percentile & 169 / 220 & 1.36 / 3.47 & .251 / .435 \\
+%         tie threshold & 7.5 & 0.31 & .027 \\
+%         \midrule
+%         decided pairs & 27,438 & 27,373 & 25,008 \\
+%         tied pairs & 5,362 & 5,427 & 7,792 \\
+%         median gap of decided pairs & 28 & 1.22 & .113 \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+
+% \subsection{Reward Model}
+% We evaluated the reward model by its accuracy on the decided per-axis labels of the validation and test pairs, which come from starts not seen in training, and by the rank correlation between its scores and the raw metrics over all trajectories (Table \ref{tab:reward-model}). The reward model recovers the simulator's preferences almost exactly on every axis; acceleration is the hardest, rising from 0.82 accuracy after the first epoch to 0.999.
+
+% \begin{table}[htbp]
+%     \centering
+%     \caption{Reward model accuracy on decided labels and rank correlation of its scores with the raw metrics.}
+%     \label{tab:reward-model}
+%     \begin{tabular}{lcccc}
+%         \toprule
+%         & pairs & speed & acceleration & height \\
+%         \midrule
+%         validation accuracy (starts 1, 2) & 4,032 & 1.000 & 0.999 & 1.000 \\
+%         test accuracy (start 14) & 2,016 & 1.000 & 0.998 & 1.000 \\
+%         rank correlation with raw metric & -- & $-0.999$ & $0.992$ & $0.947$ \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+
+% \subsection{FPL Policy}
+% We rolled out $\pi_{\text{FPL}}$ in the simulator from the held-out starts 1, 2, and 14 with 5 seeds per start and prompt, and measured task success and the achieved raw metrics. A preference counts as satisfied when the rollout prompted with a higher target beats the one prompted with a lower target from the same start and seed by more than the tie threshold; a failed rollout never satisfies a preference. Table \ref{tab:fpl-single} shows the achieved metrics and satisfied preferences when each axis is prompted alone, and Table \ref{tab:fpl-satisfaction} when two or all three axes are prompted together.
+
+% \begin{table}[htbp]
+%     \centering
+%     \caption{Mean achieved metric of $\pi_{\text{FPL}}$ when one axis is prompted at the target z-score and the other two at $0$. We see that increasing the preference score reliably increases the performance of the policy on the corresponding axis, as measured by the satisfaction score. The last columns count the (start, seed) pairs in which $0.9$ beats $-0.9$ and $0.5$ beats $-0.5$ by more than the tie threshold, and in which all five targets are in order.}
+%     \label{tab:fpl-single}
+%     \begin{tabular}{lccccc|ccc}
+%         \toprule
+%         & \multicolumn{5}{c|}{mean achieved metric at target} & \multicolumn{3}{c}{satisfied (of 15)} \\
+%         target & $-0.9$ & $-0.5$ & $0$ & $0.5$ & $0.9$ & $\pm 0.9$ & $\pm 0.5$ & in order \\
+%         \midrule
+%         speed (steps $\downarrow$) & 207 & 205 & 191 & 184 & 173 & 15 & 15 & 12 \\
+%         acceleration ($10^{-3}$ $\uparrow$) & 1.65 & 2.04 & 2.76 & 3.01 & 3.54 & 15 & 15 & 12 \\
+%         height (m $\uparrow$) & .315 & .310 & .362 & .362 & .374 & 15 & 15 & 1 \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+
+% \begin{table}[htbp]
+%     \centering
+%     \caption{$\pi_{\text{FPL}}$ with two or three axes prompted, on the held-out starts (15 rollouts per prompt). Each row is one prompt, given by its targets for (speed, acceleration, height); the metrics are means over the rollouts that completed the task. A ``0.9 beats $-0.9$'' row counts the (start, seed) pairs in which the rollout prompted with $0.9$ on that column's axis beats the one prompted with $-0.9$ by more than the tie threshold, with the other prompted axis held at the given value. The mean achieved metrics reliably change with the targets, and the preferences are generally followed.}
+%     \label{tab:fpl-satisfaction}
+%     \small
+%     \begin{tabular}{lcccc}
+%         \toprule
+%         targets (speed, acc., height) & task completed & speed (steps $\downarrow$) & acc.\ ($10^{-3}$ $\uparrow$) & height (m $\uparrow$) \\
+%         \midrule
+%         \multicolumn{5}{l}{\textit{speed and acceleration}} \\
+%         $(-0.9, -0.9, 0)$ & 15 / 15 & 218 & 1.61 & .361 \\
+%         $(-0.9, 0.9, 0)$ & 15 / 15 & 212 & 2.83 & .375 \\
+%         $(0.9, -0.9, 0)$ & 15 / 15 & 181 & 1.95 & .361 \\
+%         $(0.9, 0.9, 0)$ & 11 / 15 & 216 & 3.86 & .384 \\
+%         0.9 beats $-0.9$, other at $-0.9$ & & \textbf{15} & \textbf{15} & \\
+%         0.9 beats $-0.9$, other at $0.9$ & & \textbf{7} & \textbf{11} & \\
+%         \midrule
+%         \multicolumn{5}{l}{\textit{speed and height}} \\
+%         $(-0.9, 0, -0.9)$ & 15 / 15 & 209 & 2.23 & .329 \\
+%         $(-0.9, 0, 0.9)$ & 15 / 15 & 210 & 2.65 & .387 \\
+%         $(0.9, 0, -0.9)$ & 15 / 15 & 178 & 2.51 & .317 \\
+%         $(0.9, 0, 0.9)$ & 15 / 15 & 174 & 3.09 & .382 \\
+%         0.9 beats $-0.9$, other at $-0.9$ & & \textbf{15} & & \textbf{15} \\
+%         0.9 beats $-0.9$, other at $0.9$ & & \textbf{15} & & \textbf{15} \\
+%         \midrule
+%         \multicolumn{5}{l}{\textit{acceleration and height}} \\
+%         $(0, -0.9, -0.9)$ & 15 / 15 & 200 & 1.52 & .322 \\
+%         $(0, -0.9, 0.9)$ & 15 / 15 & 197 & 1.51 & .377 \\
+%         $(0, 0.9, -0.9)$ & 15 / 15 & 196 & 3.13 & .323 \\
+%         $(0, 0.9, 0.9)$ & 15 / 15 & 220 & 3.45 & .393 \\
+%         0.9 beats $-0.9$, other at $-0.9$ & & & \textbf{15} & \textbf{15} \\
+%         0.9 beats $-0.9$, other at $0.9$ & & & \textbf{15} & \textbf{15} \\
+%         \midrule
+%         \multicolumn{5}{l}{\textit{all three axes}} \\
+%         $(-0.9, -0.9, -0.9)$ & 15 / 15 & 216 & 1.46 & .323 \\
+%         $(0, 0, 0)$ & 15 / 15 & 191 & 2.76 & .362 \\
+%         $(0.9, 0.9, 0.9)$ & 10 / 15 & 278 & 3.64 & .392 \\
+%         0.9 beats $-0.9$, with $0$ between & & \textbf{0} & \textbf{10} & \textbf{10} \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+
+% Prompted alone, every axis follows its target in all 15 pairs at both $\pm 0.9$ and $\pm 0.5$. With two axes prompted, every combination is controlled except high acceleration with high speed, which slows the rollout and fails 4 of 15 times. With all three axes prompted, acceleration and height still follow their targets in 10 of 15 pairs, but the slowdown compounds and speed is no longer controlled.
+
+% \subsection{DPO Policy}
+% \SA{@Arjun to describe how $\pi_\theta$ was evaluated: prompts (natural, score-dictionary + natural), starts, seeds, and the preference-satisfaction criterion.}
+
+% \begin{table}[htbp]
+%     \centering
+%     \caption{Preference satisfaction of $\pi_{\text{FPL}}$ and $\pi_\theta$ under different prompts. \SA{Fill in.}}
+%     \label{tab:dpo}
+%     \begin{tabular}{llcccc}
+%         \toprule
+%         policy & prompt & task completed & speed & acceleration & height \\
+%         \midrule
+%         $\pi_{\text{FPL}}$ & score dictionary & & & & \\
+%         $\pi_{\text{FPL}}$ & natural & & & & \\
+%         $\pi_{\text{FPL}}$ & score dictionary + natural & & & & \\
+%         $\pi_\theta$ & natural & & & & \\
+%         $\pi_\theta$ & score dictionary + natural & & & & \\
+%         \bottomrule
+%     \end{tabular}
+% \end{table}
+
+\subsection{Discussion}
+
+Our results suggest that action distillation is effective for
+natural-language preference following in VLAs. $\pi_{\text{LAD}}$
+outperforms both English-conditioned baselines across preference
+groups, although a substantial gap remains relative to numerical
+conditioning. The difficulty of satisfying conflicting preferences
+even under numerical conditioning suggests that policies must
+resolve tradeoffs between dependent behavioral attributes,
+beyond understanding language alone.
+
+While $\pi_{\text{LAD}}$ improves preference satisfaction, it does so at the cost
+of task reliability. Our training dataset only consists
+of successful demonstrations and therefore provides no explicit
+supervision on behaviors that lead to task failure. Additionally,
+our experiments are limited to a single simulated manipulation task,
+three predefined preference axes, and synthetically generated
+preference labels and instructions, limiting the conclusions we can
+draw about generalization to real-world settings.
+
+Our initial experiments with DPO highlight the challenges
+of applying preference optimization to flow-matching VLAs.
+Improvements in the DPO objective did not translate into improved
+preference following, as the model learned to increase its prediction
+error on rejected trajectories rather than learn the desired behavior.
+In contrast, teacher distillation provided a more effective learning
+signal by directly supervising the desired actions.
+
+\section{Conclusion and Future Work}
+
+In this work, we introduced Language-conditioned Action Distillation
+(LAD), a post-training approach for steering VLAs with human
+preferences expressed in natural language. Our results demonstrate
+that a numerically conditioned teacher can provide effective
+supervision for learning natural-language preference following
+without requiring modifications to the underlying VLA architecture.
+This offers a promising direction for making preference-conditioned
+robotic policies more intuitive and accessible to human users.
+Future work should investigate generalization to out-of-distribution
+tasks, environments, preference combinations, and human-authored
+instructions. Incorporating failed trajectories into a success-aware
+training objective could help prevent policies from prioritizing
+individual preferences, such as speed, at the expense of task
+completion. Learning relative preference strengths and priorities
+could also improve the resolution of conflicting requests. Finally,
+developing more effective methods for
+flow-matching VLAs could enable direct learning from human
+preference comparisons. 
+
+
+\section{Use of AI}
+\subsubsection*{Integrity Statement} During development of this project, we intentionally had the AI model maintain a list of all the sources used while coming up with ideas and we personally verified the sources it presented. We dealt with bias and inaccuracies by specifically pointing the AI agents at the codebase to ground any understanding it had in the official implementation. In our case, the code is built off of LIBERO-PeRM and FPL, so we maintained copies of these codebases in our repository to ground our models. Lastly, we made sure to properly validate the outputs of the AI models when having it implement our ideas in order to validate its accuracy.  
+
+\subsubsection*{Reflection} When brainstorming the project, we ideated with AI to perform sanity checks for feasability and to provide resources for further reading. We then discussed among ourselves, given this information, the best way to proceed, and had the agent draft a condensed 2 page document describing this, which could serve as both ours, and its, grounding for future tasks. During the implementation phase, we heavily utilized AI agents to implement our ideas, understand the existing LIBERO-PeRM and FPL codebases, and run training jobs on GPUs. This allowed us to focus on the ideas, interpreting the results, and designing the structure of our codebase rather than the coding. We think that they positively impacted our learning, because they enabled us to iterate and try out many ideas and algorithms that we otherwise would not have been able to. This allowed us to gain a sense of the advantages and disadvantages of each of these modern methods, giving us a richer understanding of the field in general. 
+
+\subsubsection*{Impact Statement} AI and machine learning research in general, may have many positive and negative impacts upon society. Our work deals with natural language steering of robotic models. We acknowledge that robots may be misused to harm humans, and that optimizing for preferences may lead to robots prioritizing them over safety. As such, we suggest appropriate guardrails be utilized to prevent this sort of behavior. We additionally observe that different populations may express preferences in natural language differently, and that products building on our work should take this into account to ensure equitable outcomes. For example, adapting natural language steering to different languages may be a reasonable step as well as providing more diverse environments or situations. Additionally, our current methodology uses simulated data and avoids potential privacy concerns with human data. However, we understand that robot human interaction needs to be thoroughly tested for human use cases to understand nuances and cultural norms associated with human interactions. Lastly, we understand the environmental implications of GPU usage and recognize more computational efficient approaches may be explored further. 
+
+\section{Contribution Section} 
+Arjun worked on the LAD method. Sudhanshu worked on the FPL portion. Joseph worked on dataset creation and evaluation. Everyone contributed equally to the report. 
+
+% \section*{References}
+\bibliographystyle{plain}
+\bibliography{main}
+
+\appendix
+
+\section{Training Configuration}
+\label{app:training}
+
+All three stages use AdamW with a peak learning rate of $10^{-4}$.
+Reward model training uses a constant learning rate, while policy
+training uses warmup, cosine decay, and exponential moving average
+(EMA) decay of 0.99. Numerical policy training uses language/action-expert
+LoRA ranks of 16/32, while LAD updates only the language adapters.
+% \clearpage
+\begin{table}[!ht]
+\centering
+\caption{Training configurations using one GPU per stage and effective batch sizes.}
+\label{tab:training}
+\begin{tabular}{lrrrr}
+\toprule
+Stage & Batch & Budget & Seed & GPU\\
+\midrule
+Axis reward model & 256 & 100 epochs & 0 & A10G\\
+$\pi_{\text{FPL Numeric}}$ & 32 & 11,010 updates & 0 & H100 80 GB\\
+$\pi_{\text{LAD}}$ & 16 & 12,600 updates & 32903 & L40S\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Pre-Analysis Plan}
+\maketitle
+
+
+\begin{abstract}
+Vision Language Action models (VLAs) should allow users to express how they want a task performed through natural language, yet preference-conditioned policies may rely on numerical reward targets in the prompt that are difficult for users to interpret. We investigate whether natural-language preference conditioning can preserve the behavioral control offered by these numerical interfaces. Building on Freeform Preference Learning (FPL), we will generate trajectories in LIBERO-PeRM and use simulator metrics to construct comparisons across multiple preference axes. We will train an axis-conditioned reward model and a reward-conditioned VLA baseline, then use a frozen language model to express desired behaviors as natural-language requests paired with preferred and rejected trajectories. We will fine-tune the baseline policy using a DPO-style objective. We will evaluate task success and preference satisfaction on training missions, comparing the adapted policy with the FPL-style baseline under numerical, natural-language, and combined prompts.
+
+\end{abstract}
+
+
+\section{Overview and Motivation}
+Beyond simply completing a task, robots must understand how humans want it to be performed and adapt as those preferences change. Although Vision Language Action models (VLAs) can receive natural-language instructions, reliably translating human preferences in the prompt into corresponding robot actions remains challenging. Existing preference learning approaches use techniques such as human/AI-annotated pairwise trajectory comparisons, preference ratings along different attributes of trajectories, and feedback from other foundation models. However, learning from these modalities does not necessarily yield an intuitive interface for expressing preferences in natural language at inference time. In methods that rely on providing numerical targets in the VLA prompt, this can complicate everyday robot use, requiring people to translate their intentions into scores rather than simply telling the robot how they would like a task to be performed. This motivates our research question that aims to bridge the gap: can natural-language preference conditioning preserve the behavioral control offered by numerical reward conditioning, and does Direct Preference Optimization (DPO) improve that control beyond Behavior Cloning (BC) alone?
+
+This project directly builds upon Bradley-Terry (Lecture 2, Lecture 3, Lecture 4), RLHF and DPO (Lecture 8), conditioned preferences (Lecture 9), and Learning from Demonstration (Lecture 10). We will focus on one post-training one VLA on a small set of tasks and limited number of preference dimensions, comparing numerical score-conditioned BC, natural-language-conditioned BC, and our approach with natural-language-conditioned BC followed by DPO, evaluating both task completion and preference satisfaction. 
+
+\section{Literature Review}
+Multiple prior works have explored preference learning in robotics. We focus on three of them: Promptable Behaviors \cite{hwang2024promptable}, Freeform Preference Learning (FPL) \cite{torne2026freeform}, and LIBERO-PeRM \cite{li2026liberoperm}. 
+
+\textbf{Promptable Behaviors}: Hwang et al. introduce Promptable Behaviors, which enables robots to perform navigation tasks based on different user preferences without retraining the policy \cite{hwang2024promptable}. The authors train a single policy using multi-objective reinforcement learning, where user preferences are represented as numerical weights over predefined objectives, such as exploration, time efficiency, and safety. At inference time, users can provide demonstrations, pairwise trajectory comparisons, or natural-language instructions to express their preferences. For natural-language inputs, a LLM translates the user's request into a numerical weight vector using in-context examples, which then conditions the trained policy. This approach provides a novel way to express multiple preferences in robotic navigation. However, the policy receives numerical weights rather than the user's natural-language request directly. At inference time, these weights can be inferred from user demonstrations or pairwise trajectory comparisons, but requiring such feedback for each new request is impractical for real-world use. Alternatively, the authors use a LLM with in-context examples to translate natural-language requests into numerical weights. However, this approach is limited to a predefined set of objectives, making it difficult to accommodate the wide range of preferences users may express in real-world settings. Our work instead investigates conditioning the policy directly on natural language, allowing for more flexible expression of user preferences without relying on predefined numerical objectives.
+
+\textbf{Freeform Preference Learning}. Freeform Preference Learning (FPL) aims to improve long-horizon robotic manipulation by learning rewards from human preferences rather than sparse task-success signals \cite{torne2026freeform}. Human annotators define preference axes, such as smoothness and placement quality, and provide pairwise trajectory comparisons along each axis. These comparisons are used to train a reward model that scores trajectories along each axis. The researchers then select a subset of axes and train a policy through behavior cloning using the task, preference descriptions, and corresponding reward scores to reproduce demonstrated actions. At inference time, numerical target scores for each selected axis guide the robot's behavior. FPL extends the multi-objective approach of Promptable Behaviors by learning a wider range of human-defined preference axes rather than relying on predefined ones. However, while annotators can introduce their own preferences during data collection, the trained policy is limited to the subset of axes selected by researchers and cannot readily accommodate new preferences at inference time. Additionally, users must specify numerical reward targets for each axis, which is less practical in real-world settings where preferences are typically expressed through natural language. Our work instead conditions the policy directly on natural-language requests, aiming to generalize to preferences not explicitly seen during training, including requests that express preferences in new ways or imply desired behaviors indirectly.
+
+\textbf{LIBERO-PeRM}. Li et al. introduce LIBERO-PeRM, a simulated manipulation benchmark that evaluates whether VLA models can complete tasks while following natural-language preferences \cite{li2026liberoperm}. These preferences cover motion, skill selection, and user-specific choices, with performance measured through task success and preference satisfaction. The authors evaluate zero-shot performance and supervised fine-tuning using demonstrations generated through human-demonstrated robotic skills and subsequent motion planning. While LIBERO-PeRM includes experiments combining two preferences, these primarily examine conflicts between preferences and whether behaviors learned separately can be combined. The benchmark does not systematically investigate learning multiple preferences with varying priorities. Our work aims to address this gap through a systematic pipeline for training and evaluating policies on diverse natural-language requests combining multiple preferences with varying priorities. Furthermore, policies in LIBERO-PeRM perform poorly when combining preferences or transferring preferences to new tasks, motivating our investigation of whether direct preference optimization can improve preference adherence beyond behavior cloning, or whether these difficulties reflect more fundamental challenges in preference learning. 
+
+% \section{Notation}
+
+\section{Proposed Method and Analysis}
+Let $\tau = (o_{1:T}, a_{1:T})$  be a trajectory and let $\ell_k$ for $k \in 1, \cdots, K$ be the preference axes. Then we have trajectory pairs $\mathcal{P} = \{(\tau_i, \tau_j, \ell_k, y_k)\}$. The FPL reward model is denoted as $r_\phi(\tau \mid \ell_k)$. We note that the baseline training of the FPL policy is on a natural language prompt consisting of \texttt{key:value} pairs that we will refer to as a \textit{score-dictionary prompt}. We denote this baseline policy as $\pi_{\text{FPL}}$ and the new trained policy as $\pi_{\theta}$. 
+
+We propose finetuning of the VLA within the FPL framework to enable natural language understanding of multi-axis preferences. We will refer to the simpler, human-readable prompt as the \textit{natural prompt}. We propose synthetic multi-axis preference data generation followed by DPO to preference-tune the policy. We conduct all experiments in simulation on LIBERO-PeRM \cite{li2026liberoperm}, a personalized manipulation benchmark built on LIBERO in which a VLA is prompted with a task and a single-axis natural-language preference. Figure \ref{fig:method-flow} visualizes these stages. 
+
+\begin{figure}[htbp]
+    \centering
+    \includegraphics[width=0.75\linewidth]{figures/dpo-robot-pref-method-flow.pdf}
+    \caption{Proposed pipeline for natural-language preference learning.}
+    \label{fig:method-flow}
+\end{figure}
+
+\subsection{Synthetic Multi-Axis Data Generation} In LIBERO-PeRM, each mission has several preference conditions, but each demonstration is scored only on its active preference. Currently, only the LIBERO-SinglePref suite is publicly released, and these tasks rarely share a mission. We therefore generate demonstrations using the released pipeline for missions with several preference conditions on an identical scene, e.g.\ \textit{put the black bowl on the left in the tray} under \textit{speed up}, \textit{keep away from the other bowl}, \textit{close to ground}, \textit{pick from left edge} and \textit{pick from back edge}. Since each demonstration stores the full simulator state, we replay it through the metrics of all $K$ preference conditions of its mission to obtain raw episode-level values $m_k(\tau)$. Comparing trajectories within a mission yields per-axis labels $y_k = \mathbb{I}[s_k(m_k(\tau_i) - m_k(\tau_j)) > 0]$, where $s_k \in \{\pm 1\}$ orients each axis (e.g.\ fewer steps is faster). Ties are marked and ignored later when we sample axes for prompts. This forms the score-dictionary preference dataset $\mathcal{P}$, which mirrors the per-axis human labels of FPL.
+
+For a given pair of trajectories in $\mathcal{P}$, we will then prompt an off-the-shelf frozen summarizer LLM to generate a \textit{natural prompt} captioning the desired behavior. For example if $\tau_i$ performs better on the ``speed" axis than $\tau_j$, then we may have a prompt ``move quickly" in which $\tau_i$ is the preferred trajectory. Moreover, we will have multi-axis prompts such as ``move quickly and carefully" where the trajectory that wins both will be the preferred one. We will refer to this new natural-prompt preference dataset as $\mathcal{P'}$.
+
+\subsection{Baseline FPL Training} We will first train the reward model $r_\phi$ on $\mathcal{P}$ and the policy $\pi_{\text{FPL}}$, following the setting of \cite{torne2026freeform} with losses 
+\begin{align}
+    \mathcal{L}_{\text{RM}} &= -\mathbb{E}_{\mathcal{P}} \log \sigma\!\left( (2y_k - 1)\,\big[ r_\phi(\tau_i \mid \ell_k) - r_\phi(\tau_j \mid \ell_k) \big] \right) \\
+    \mathcal{L}_{\text{FPL}} &= -\mathbb{E}_\tau \sum_t \log \pi\!\left( a_t \mid o_t,\ \text{``task, $\ell_1{:}z_1, \cdots, \ell_K{:}z_K$''} \right)
+\end{align}
+where $z_k$ are the standardized scores of $r_\phi$. Since the LIBERO-PeRM checkpoints are not publicly released, $\pi_{\text{FPL}}$ is finetuned from the base $\pi_{0.5}$ weights \cite{intelligence2025pi_}.
+
+\subsection{Preference Learning with DPO}
+Using DPO \cite{rafailov2023direct}, we fine-tune $\pi_{\text{FPL}}$ directly on $\mathcal{P}'$. A frozen copy of $\pi_{\text{FPL}}$ serves as the reference policy $\pi_{\text{ref}}$. Since $\pi_{0.5}$ generates actions with a flow-matching head, the action likelihood $\pi_\theta(\tau \mid x)$ required by DPO is intractable. Following Diffusion-DPO \cite{wallace2024diffusion}, we replace the log-likelihood with the negative flow-matching error, averaged over $C$ action chunks $a_c$ sampled from the trajectory, with noise $\epsilon_c \sim \mathcal{N}(0, I)$ and flow time $s_c$ shared between $\pi_\theta$ and $\pi_{\text{ref}}$:
+\begin{align}
+    e_\theta(\tau \mid x) &= \frac{1}{C} \sum_{c=1}^{C} \big\| v_\theta\big(s_c \epsilon_c + (1 - s_c)\, a_c,\ s_c,\ o_c,\ x\big) - (\epsilon_c - a_c) \big\|^2, \\
+    \rho_\theta(\tau \mid x) &= -\beta \big[ e_\theta(\tau \mid x) - e_{\text{ref}}(\tau \mid x) \big], \\
+    \mathcal{L}_{\text{DPO}}(\theta) &= -\mathbb{E}_{(x, \tau_w, \tau_l) \sim \mathcal{P}'} \log \sigma\big( \rho_\theta(\tau_w \mid x) - \rho_\theta(\tau_l \mid x) \big),
+\end{align}
+where $v_\theta$ is the predicted velocity, $e_{\text{ref}}$ is the same error under $\pi_{\text{ref}}$, and $\beta$ controls the deviation from the reference.
+
+\subsection{Evaluation}
+We will ablate on both the model and prompt axis using the task success rate (SR) and preference satisfaction (SA) metrics of LIBERO-PeRM. The test set consists of missions seen during training paired with held-out natural prompts, i.e.\ combinations of preference axes and phrasings that do not appear in $\mathcal{P}'$. Note that our objective is to provide a more natural prompt to steer preferred behavior, so we wish to match the score-dictionary prompt, and ideally exceed it. To evaluate this, we will evaluate $\pi_{\text{FPL}}$ on the score-dictionary prompt, the natural prompt, and the score-dictionary prompt augmented with the natural prompt. This will be compared to $\pi_{\theta}$ conditioned on the natural prompt and the score-dictionary prompt augmented with the natural prompt.
+
+\section{Timeline and Responsibilities}
+
+\textbf{Week 1 Nov 5--Nov 12:} 
+Set up the LIBERO-PeRM data pipeline and construct the synthetic trajectory pairs with multi-axis labels, both with the score-dictionary and natural language prompts. \\
+\textbf{Week 2 Nov 12--Nov 19:}
+Train the FPL reward model and VLA policy using the preference data and implement the evaluation metrics.\\
+\textbf{Week 3 Nov 19--Nov 26:}
+DPO finetuning of the FPL policy, optionally preceded by a BC stage if performance is poor.\\ 
+\textbf{Week 4 Nov 26--Dec 3:}
+Analyze task success, per-axis success, prepare final report.
+
+\textbf{Responsibilities:}\\
+\textbf{Joseph} Trajectory generation, enabling LLM summarization, creating the preference datasets.\\
+\textbf{Sudhanshu} Implementing and training the FPL reward model and policy.\\
+\textbf{Arjun} Implementation and training of the DPO ojective.\\
+Tasks will be parallelized, and all members will contribute to evaluation, analysis, and the final report.
+
+\textbf{Risks and Mitigations:}
+The default setting of LIBERO-PeRM is single-axis preference, requiring us to modify the pipeline for multi-axis labels. To enable this, we investigated the pipeline and found that the repository enables multiple axes of evaluation for the same scene, which we will leverage. There is a risk of insufficient data, which we will mitigate by generating several paraphrases for the same caption to enable more general learning. We will also sub-sample available axes during the dataset generation for the same purpose. The original FPL model required training with an H100 GPU for an unspecified amount of time, which is why we budget a full week for training.
+
+% \section*{References}
+% Reprint the same references after the pre-analysis plan without rerunning BibTeX.
+\IfFileExists{\jobname.bbl}{\input{\jobname.bbl}}{}
+
+\end{document}

@@ -1,0 +1,77 @@
+mission: chocolate_pudding_114
+task: Pick up the chocolate pudding and place it in the basket.
+base:
+  upstream_mission: 1-1_114
+  directory: LIBERO/dataset/series_1/perm_1_1/libero_114
+  damping_level: 0
+  subtask_offset:
+    move_to:_all:
+    - 0.0
+    - 0.0
+    - 0.0
+axes:
+  speed:
+    metric: speed
+    orientation: -1
+    baseline: 0
+    levels:
+    - null
+    - min_speed: 1.13
+      max_speed: 1.13
+    - min_speed: 1.25
+      max_speed: 1.25
+    - min_speed: 1.65
+      max_speed: 1.65
+    synonyms:
+      higher:
+      - Move faster
+      - Move quickly
+      - Use a brisk pace
+      - Move rapidly
+      lower:
+      - Move slower
+      - Move slowly
+      - Use a leisurely pace
+      - Take your time
+  acceleration:
+    metric: acceleration
+    orientation: 1
+    baseline: 3
+    levels:
+    - max_acc: 0.0006
+    - max_acc: 0.0011
+    - max_acc: 0.0018
+    - null
+    synonyms:
+      higher:
+      - Accelerate sharply
+      - Accelerate abruptly
+      - Use stronger acceleration
+      - Make sharper velocity changes
+      lower:
+      - Accelerate gently
+      - Accelerate gradually
+      - Use smooth acceleration
+      - Avoid abrupt acceleration
+    planner_units: max_acc is the commanded ramp acceleration in meters/step^2 (adapter
+      passes it to upstream ramp_limit_actions accel_m)
+  height:
+    metric: height
+    orientation: 1
+    baseline: 2
+    levels:
+    - height_offset: -0.12
+    - height_offset: -0.06
+    - null
+    - height_offset: 0.06
+    synonyms:
+      higher:
+      - Carry it higher
+      - Use a higher path
+      - Keep it elevated
+      - Move farther above the surface
+      lower:
+      - Carry it lower
+      - Use a lower path
+      - Keep it low
+      - Stay closer to the surface

@@ -1,0 +1,12 @@
+# Local authenticated policy bridge; the model lives in its own Python environment.
+port: 6100
+max_steps: 600
+execute_steps: null  # FPL=8, released pi05_libero=5, selected by the server.
+# null selects checkpoint convention: FPL=1, DPO last.pt=1, full pre-action checkpoint=0.
+# Override only to match the actual checkpoint's observation/action alignment.
+first_action_index: null
+video: false
+workers: 1  # Local default; Modal inference config defaults to 8 isolated simulators.
+max_reset_attempts: 2  # Total attempts in fresh processes, then abort.
+settled_state_atol: 1.0e-6
+strict_settled_state: false

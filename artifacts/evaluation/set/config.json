@@ -1,0 +1,1712 @@
+{
+  "schema_version": 3,
+  "settings": {
+    "mission": "chocolate_pudding_114",
+    "seed": 9329,
+    "num_starts": 10,
+    "requery_llm": true,
+    "max_state_attempts": 50,
+    "settle_steps": 5,
+    "camera_size": 256,
+    "renderer": "auto"
+  },
+  "source_root": "hf://datasets/329H/329@306a73e32ada6d92d5a942503a1479319337c0eb/pudding_grid_329",
+  "source_hash": "f057c48ca7ee26523a70cbbc2f3cbd3795b9c854caf0f01de95360e97fe7469f",
+  "prompt_hash": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b",
+  "language_config": {
+    "provider": "openai",
+    "model": "gpt-6-luna",
+    "concurrency": 100,
+    "seed": 329,
+    "hf": {
+      "dataset_card": true,
+      "repo_id": null,
+      "private": true,
+      "prefix": "pudding"
+    },
+    "max_prompts_per_request": 40,
+    "max_duplicate_attempts": 3,
+    "percentile_gap": 10,
+    "thresholds": "/Users/josephtennyson/Desktop/classes/329/329H/preference_pipeline/outputs/postprocess_ceb52dc4394c/calibration/tie_thresholds.json",
+    "system_prompt": "Rewrite the robot task and list of preferences into a natural-language instruction that conveys the preferences implicitly.\n\nGuidelines:\n- Preserve all objects, destinations, and required actions.\n- Convey every preference indirectly through context, intent, or manner.\n- Ensure the intended preferences remain clear and unambiguous.\n- Do not introduce unrelated preferences, constraints, or actions.\n- Preserve distinctions between speed and acceleration.\n- Use the examples as stylistic guidance. Do not duplicate their wording.\n\nReturn only the rewritten instruction, without labels or explanations.\n\nInput: {\"task\":\"Place the red bowl on the shelf.\",\"preferences\":[\"Move quickly\"]}\nOutput: Put the red bowl on the shelf\u2014I'm running short on time!\n\nInput: {\"task\":\"Move the toy into the box.\",\"preferences\":[\"Accelerate gently\",\"Use a lower path\"]}\nOutput: Ease the toy into motion and carry it close to the surface into the box.\n"
+  },
+  "mission_configs": {
+    "chocolate_pudding_114": {
+      "mission": "chocolate_pudding_114",
+      "task": "Pick up the chocolate pudding and place it in the basket.",
+      "base": {
+        "upstream_mission": "1-1_114",
+        "directory": "LIBERO/dataset/series_1/perm_1_1/libero_114",
+        "damping_level": 0,
+        "subtask_offset": {
+          "move_to:_all": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "orientation": -1,
+          "baseline": 0,
+          "levels": [
+            null,
+            {
+              "min_speed": 1.13,
+              "max_speed": 1.13
+            },
+            {
+              "min_speed": 1.25,
+              "max_speed": 1.25
+            },
+            {
+              "min_speed": 1.65,
+              "max_speed": 1.65
+            }
+          ],
+          "synonyms": {
+            "increase": [
+              "Move faster",
+              "Move quickly",
+              "Use a brisk pace",
+              "Complete the motion promptly",
+              "Move at a higher speed"
+            ],
+            "decrease": [
+              "Move slower",
+              "Move at a leisurely pace",
+              "Take your time moving",
+              "Use a slower pace",
+              "Move at a lower speed"
+            ]
+          }
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "orientation": 1,
+          "baseline": 3,
+          "levels": [
+            {
+              "max_acc": 0.0006
+            },
+            {
+              "max_acc": 0.0011
+            },
+            {
+              "max_acc": 0.0018
+            },
+            null
+          ],
+          "synonyms": {
+            "increase": [
+              "Use higher acceleration",
+              "Change velocity more sharply",
+              "Accelerate more abruptly",
+              "Use stronger changes in velocity",
+              "Make less gradual changes in speed"
+            ],
+            "decrease": [
+              "Use gentler acceleration",
+              "Change velocity gradually",
+              "Avoid sudden acceleration",
+              "Use controlled changes in speed",
+              "Accelerate more smoothly"
+            ]
+          },
+          "planner_units": "max_acc is the commanded ramp acceleration in meters/step^2 (adapter passes it to upstream ramp_limit_actions accel_m)"
+        },
+        "height": {
+          "metric": "height",
+          "orientation": 1,
+          "baseline": 2,
+          "levels": [
+            {
+              "height_offset": -0.12
+            },
+            {
+              "height_offset": -0.06
+            },
+            null,
+            {
+              "height_offset": 0.06
+            }
+          ],
+          "synonyms": {
+            "increase": [
+              "Carry the object higher",
+              "Use a higher transport path",
+              "Lift it higher during transport",
+              "Keep it farther above the surface",
+              "Move it along an elevated path"
+            ],
+            "decrease": [
+              "Carry the object lower",
+              "Use a lower transport path",
+              "Keep it closer to the surface",
+              "Avoid lifting it as high",
+              "Transport it at a lower height"
+            ]
+          }
+        }
+      },
+      "conditions": {
+        "reference": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "settings": []
+        },
+        "speed0_acceleration0_height0": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed0_acceleration0_height1": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration0_height2": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            }
+          ]
+        },
+        "speed0_acceleration0_height3": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration1_height0": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 1,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed0_acceleration1_height1": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 1,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration1_height2": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 1,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            }
+          ]
+        },
+        "speed0_acceleration1_height3": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 1,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration2_height0": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 2,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed0_acceleration2_height1": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 2,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration2_height2": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 2,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            }
+          ]
+        },
+        "speed0_acceleration2_height3": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 2,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration3_height0": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed0_acceleration3_height1": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration3_height3": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration0_height0": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 0,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed1_acceleration0_height1": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 0,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration0_height2": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 0,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            }
+          ]
+        },
+        "speed1_acceleration0_height3": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 0,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration1_height0": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 1,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed1_acceleration1_height1": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 1,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration1_height2": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 1,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            }
+          ]
+        },
+        "speed1_acceleration1_height3": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 1,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration2_height0": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 2,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed1_acceleration2_height1": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 2,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration2_height2": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 2,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            }
+          ]
+        },
+        "speed1_acceleration2_height3": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 2,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration3_height0": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 3,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed1_acceleration3_height1": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 3,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration3_height2": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 3,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            }
+          ]
+        },
+        "speed1_acceleration3_height3": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 3,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration0_height0": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 0,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed2_acceleration0_height1": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 0,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration0_height2": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 0,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            }
+          ]
+        },
+        "speed2_acceleration0_height3": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 0,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration1_height0": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 1,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed2_acceleration1_height1": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 1,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration1_height2": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 1,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            }
+          ]
+        },
+        "speed2_acceleration1_height3": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 1,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration2_height0": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 2,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed2_acceleration2_height1": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 2,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration2_height2": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 2,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            }
+          ]
+        },
+        "speed2_acceleration2_height3": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 2,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration3_height0": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 3,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed2_acceleration3_height1": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 3,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration3_height2": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 3,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            }
+          ]
+        },
+        "speed2_acceleration3_height3": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 3,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration0_height0": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 0,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed3_acceleration0_height1": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 0,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration0_height2": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 0,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            }
+          ]
+        },
+        "speed3_acceleration0_height3": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 0,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration1_height0": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 1,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed3_acceleration1_height1": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 1,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration1_height2": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 1,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            }
+          ]
+        },
+        "speed3_acceleration1_height3": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 1,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration2_height0": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 2,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed3_acceleration2_height1": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 2,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration2_height2": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 2,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            }
+          ]
+        },
+        "speed3_acceleration2_height3": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 2,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration3_height0": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed3_acceleration3_height1": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration3_height2": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            }
+          ]
+        },
+        "speed3_acceleration3_height3": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        }
+      },
+      "enabled_preferences": [
+        "speed0_acceleration0_height0",
+        "speed0_acceleration0_height1",
+        "speed0_acceleration0_height2",
+        "speed0_acceleration0_height3",
+        "speed0_acceleration1_height0",
+        "speed0_acceleration1_height1",
+        "speed0_acceleration1_height2",
+        "speed0_acceleration1_height3",
+        "speed0_acceleration2_height0",
+        "speed0_acceleration2_height1",
+        "speed0_acceleration2_height2",
+        "speed0_acceleration2_height3",
+        "speed0_acceleration3_height0",
+        "speed0_acceleration3_height1",
+        "speed0_acceleration3_height3",
+        "speed1_acceleration0_height0",
+        "speed1_acceleration0_height1",
+        "speed1_acceleration0_height2",
+        "speed1_acceleration0_height3",
+        "speed1_acceleration1_height0",
+        "speed1_acceleration1_height1",
+        "speed1_acceleration1_height2",
+        "speed1_acceleration1_height3",
+        "speed1_acceleration2_height0",
+        "speed1_acceleration2_height1",
+        "speed1_acceleration2_height2",
+        "speed1_acceleration2_height3",
+        "speed1_acceleration3_height0",
+        "speed1_acceleration3_height1",
+        "speed1_acceleration3_height2",
+        "speed1_acceleration3_height3",
+        "speed2_acceleration0_height0",
+        "speed2_acceleration0_height1",
+        "speed2_acceleration0_height2",
+        "speed2_acceleration0_height3",
+        "speed2_acceleration1_height0",
+        "speed2_acceleration1_height1",
+        "speed2_acceleration1_height2",
+        "speed2_acceleration1_height3",
+        "speed2_acceleration2_height0",
+        "speed2_acceleration2_height1",
+        "speed2_acceleration2_height2",
+        "speed2_acceleration2_height3",
+        "speed2_acceleration3_height0",
+        "speed2_acceleration3_height1",
+        "speed2_acceleration3_height2",
+        "speed2_acceleration3_height3",
+        "speed3_acceleration0_height0",
+        "speed3_acceleration0_height1",
+        "speed3_acceleration0_height2",
+        "speed3_acceleration0_height3",
+        "speed3_acceleration1_height0",
+        "speed3_acceleration1_height1",
+        "speed3_acceleration1_height2",
+        "speed3_acceleration1_height3",
+        "speed3_acceleration2_height0",
+        "speed3_acceleration2_height1",
+        "speed3_acceleration2_height2",
+        "speed3_acceleration2_height3",
+        "speed3_acceleration3_height0",
+        "speed3_acceleration3_height1",
+        "speed3_acceleration3_height2",
+        "speed3_acceleration3_height3"
+      ],
+      "preferences": {}
+    }
+  },
+  "plan_hash": "95938bfbe6323c64038591a8df2b790de38d5351b434e12b444a5ff8ee3d4c8d"
+}

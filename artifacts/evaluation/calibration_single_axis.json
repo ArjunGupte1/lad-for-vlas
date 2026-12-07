@@ -1,0 +1,6299 @@
+{
+  "schema_version": 3,
+  "method": "opposite_endpoints",
+  "settings": {
+    "split": "train",
+    "reference": "opposite_axis",
+    "within_start": "median",
+    "anchor_mode": "single_axis",
+    "target_percentile": 50,
+    "reference_percentile": 50,
+    "min_starts": 2,
+    "match_starts": false,
+    "thresholds": [
+      25,
+      50,
+      75,
+      95
+    ],
+    "scores": [
+      0,
+      0.25,
+      0.5,
+      1
+    ],
+    "conflicts": [
+      {
+        "speed": "higher",
+        "acceleration": "lower"
+      },
+      {
+        "speed": "lower",
+        "acceleration": "higher"
+      },
+      {
+        "speed": "higher",
+        "height": "higher"
+      },
+      {
+        "speed": "lower",
+        "height": "lower"
+      }
+    ]
+  },
+  "mission_configs": {
+    "chocolate_pudding_114": {
+      "mission": "chocolate_pudding_114",
+      "task": "Pick up the chocolate pudding and place it in the basket.",
+      "base": {
+        "upstream_mission": "1-1_114",
+        "directory": "LIBERO/dataset/series_1/perm_1_1/libero_114",
+        "damping_level": 0,
+        "subtask_offset": {
+          "move_to:_all": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "orientation": -1,
+          "baseline": 0,
+          "levels": [
+            null,
+            {
+              "min_speed": 1.13,
+              "max_speed": 1.13
+            },
+            {
+              "min_speed": 1.25,
+              "max_speed": 1.25
+            },
+            {
+              "min_speed": 1.65,
+              "max_speed": 1.65
+            }
+          ],
+          "synonyms": {
+            "increase": [
+              "Move faster",
+              "Move quickly",
+              "Use a brisk pace",
+              "Complete the motion promptly",
+              "Move at a higher speed"
+            ],
+            "decrease": [
+              "Move slower",
+              "Move at a leisurely pace",
+              "Take your time moving",
+              "Use a slower pace",
+              "Move at a lower speed"
+            ]
+          }
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "orientation": 1,
+          "baseline": 3,
+          "levels": [
+            {
+              "max_acc": 0.0006
+            },
+            {
+              "max_acc": 0.0011
+            },
+            {
+              "max_acc": 0.0018
+            },
+            null
+          ],
+          "synonyms": {
+            "increase": [
+              "Use higher acceleration",
+              "Change velocity more sharply",
+              "Accelerate more abruptly",
+              "Use stronger changes in velocity",
+              "Make less gradual changes in speed"
+            ],
+            "decrease": [
+              "Use gentler acceleration",
+              "Change velocity gradually",
+              "Avoid sudden acceleration",
+              "Use controlled changes in speed",
+              "Accelerate more smoothly"
+            ]
+          },
+          "planner_units": "max_acc is the commanded ramp acceleration in meters/step^2 (adapter passes it to upstream ramp_limit_actions accel_m)"
+        },
+        "height": {
+          "metric": "height",
+          "orientation": 1,
+          "baseline": 2,
+          "levels": [
+            {
+              "height_offset": -0.12
+            },
+            {
+              "height_offset": -0.06
+            },
+            null,
+            {
+              "height_offset": 0.06
+            }
+          ],
+          "synonyms": {
+            "increase": [
+              "Carry the object higher",
+              "Use a higher transport path",
+              "Lift it higher during transport",
+              "Keep it farther above the surface",
+              "Move it along an elevated path"
+            ],
+            "decrease": [
+              "Carry the object lower",
+              "Use a lower transport path",
+              "Keep it closer to the surface",
+              "Avoid lifting it as high",
+              "Transport it at a lower height"
+            ]
+          }
+        }
+      },
+      "conditions": {
+        "reference": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "settings": []
+        },
+        "speed0_acceleration0_height0": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed0_acceleration0_height1": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration0_height2": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            }
+          ]
+        },
+        "speed0_acceleration0_height3": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration1_height0": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 1,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed0_acceleration1_height1": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 1,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration1_height2": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 1,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            }
+          ]
+        },
+        "speed0_acceleration1_height3": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 1,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration2_height0": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 2,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed0_acceleration2_height1": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 2,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration2_height2": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 2,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            }
+          ]
+        },
+        "speed0_acceleration2_height3": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 2,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration3_height0": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed0_acceleration3_height1": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed0_acceleration3_height3": {
+          "levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration0_height0": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 0,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed1_acceleration0_height1": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 0,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration0_height2": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 0,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            }
+          ]
+        },
+        "speed1_acceleration0_height3": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 0,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration1_height0": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 1,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed1_acceleration1_height1": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 1,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration1_height2": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 1,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            }
+          ]
+        },
+        "speed1_acceleration1_height3": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 1,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration2_height0": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 2,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed1_acceleration2_height1": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 2,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration2_height2": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 2,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            }
+          ]
+        },
+        "speed1_acceleration2_height3": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 2,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration3_height0": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 3,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed1_acceleration3_height1": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 3,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed1_acceleration3_height2": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 3,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            }
+          ]
+        },
+        "speed1_acceleration3_height3": {
+          "levels": {
+            "speed": 1,
+            "acceleration": 3,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.13,
+                "max_speed": 1.13
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration0_height0": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 0,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed2_acceleration0_height1": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 0,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration0_height2": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 0,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            }
+          ]
+        },
+        "speed2_acceleration0_height3": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 0,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration1_height0": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 1,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed2_acceleration1_height1": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 1,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration1_height2": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 1,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            }
+          ]
+        },
+        "speed2_acceleration1_height3": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 1,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration2_height0": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 2,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed2_acceleration2_height1": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 2,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration2_height2": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 2,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            }
+          ]
+        },
+        "speed2_acceleration2_height3": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 2,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration3_height0": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 3,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed2_acceleration3_height1": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 3,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed2_acceleration3_height2": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 3,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            }
+          ]
+        },
+        "speed2_acceleration3_height3": {
+          "levels": {
+            "speed": 2,
+            "acceleration": 3,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.25,
+                "max_speed": 1.25
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration0_height0": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 0,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed3_acceleration0_height1": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 0,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration0_height2": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 0,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            }
+          ]
+        },
+        "speed3_acceleration0_height3": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 0,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0006
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration1_height0": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 1,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed3_acceleration1_height1": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 1,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration1_height2": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 1,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            }
+          ]
+        },
+        "speed3_acceleration1_height3": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 1,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0011
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration2_height0": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 2,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed3_acceleration2_height1": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 2,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration2_height2": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 2,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            }
+          ]
+        },
+        "speed3_acceleration2_height3": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 2,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "acceleration",
+              "params": {
+                "max_acc": 0.0018
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration3_height0": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 0
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.12
+              }
+            }
+          ]
+        },
+        "speed3_acceleration3_height1": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 1
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": -0.06
+              }
+            }
+          ]
+        },
+        "speed3_acceleration3_height2": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            }
+          ]
+        },
+        "speed3_acceleration3_height3": {
+          "levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 3
+          },
+          "settings": [
+            {
+              "metric": "speed",
+              "params": {
+                "min_speed": 1.65,
+                "max_speed": 1.65
+              }
+            },
+            {
+              "metric": "height",
+              "params": {
+                "height_offset": 0.06
+              }
+            }
+          ]
+        }
+      },
+      "enabled_preferences": [
+        "speed0_acceleration0_height0",
+        "speed0_acceleration0_height1",
+        "speed0_acceleration0_height2",
+        "speed0_acceleration0_height3",
+        "speed0_acceleration1_height0",
+        "speed0_acceleration1_height1",
+        "speed0_acceleration1_height2",
+        "speed0_acceleration1_height3",
+        "speed0_acceleration2_height0",
+        "speed0_acceleration2_height1",
+        "speed0_acceleration2_height2",
+        "speed0_acceleration2_height3",
+        "speed0_acceleration3_height0",
+        "speed0_acceleration3_height1",
+        "speed0_acceleration3_height3",
+        "speed1_acceleration0_height0",
+        "speed1_acceleration0_height1",
+        "speed1_acceleration0_height2",
+        "speed1_acceleration0_height3",
+        "speed1_acceleration1_height0",
+        "speed1_acceleration1_height1",
+        "speed1_acceleration1_height2",
+        "speed1_acceleration1_height3",
+        "speed1_acceleration2_height0",
+        "speed1_acceleration2_height1",
+        "speed1_acceleration2_height2",
+        "speed1_acceleration2_height3",
+        "speed1_acceleration3_height0",
+        "speed1_acceleration3_height1",
+        "speed1_acceleration3_height2",
+        "speed1_acceleration3_height3",
+        "speed2_acceleration0_height0",
+        "speed2_acceleration0_height1",
+        "speed2_acceleration0_height2",
+        "speed2_acceleration0_height3",
+        "speed2_acceleration1_height0",
+        "speed2_acceleration1_height1",
+        "speed2_acceleration1_height2",
+        "speed2_acceleration1_height3",
+        "speed2_acceleration2_height0",
+        "speed2_acceleration2_height1",
+        "speed2_acceleration2_height2",
+        "speed2_acceleration2_height3",
+        "speed2_acceleration3_height0",
+        "speed2_acceleration3_height1",
+        "speed2_acceleration3_height2",
+        "speed2_acceleration3_height3",
+        "speed3_acceleration0_height0",
+        "speed3_acceleration0_height1",
+        "speed3_acceleration0_height2",
+        "speed3_acceleration0_height3",
+        "speed3_acceleration1_height0",
+        "speed3_acceleration1_height1",
+        "speed3_acceleration1_height2",
+        "speed3_acceleration1_height3",
+        "speed3_acceleration2_height0",
+        "speed3_acceleration2_height1",
+        "speed3_acceleration2_height2",
+        "speed3_acceleration2_height3",
+        "speed3_acceleration3_height0",
+        "speed3_acceleration3_height1",
+        "speed3_acceleration3_height2",
+        "speed3_acceleration3_height3"
+      ],
+      "preferences": {}
+    }
+  },
+  "source_hash": "f057c48ca7ee26523a70cbbc2f3cbd3795b9c854caf0f01de95360e97fe7469f",
+  "metric_protocol": "upstream-v1-whole-episode-speed",
+  "requests": {
+    "ebf857402c971456890f1e3b": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "speed": 3
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "higher",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 158.0,
+          "reference_anchor": 212.0,
+          "target_starts": 13,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "bc075ce1e43073aae5c4eafc": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "speed": 0
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "lower",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 212.0,
+          "reference_anchor": 158.0,
+          "target_starts": 17,
+          "reference_starts": 13,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "73bab86937172498924784f3": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "acceleration": 3
+      },
+      "axes": {
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "target_anchor": 0.003074565964986938,
+          "reference_anchor": 0.0011382722078696424,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "da4619a30d4e58158d312ddf": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "acceleration": 0
+      },
+      "axes": {
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 0.0011382722078696424,
+          "reference_anchor": 0.003074565964986938,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "f1f1241e20546183331e16e5": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "height": 3
+      },
+      "axes": {
+        "height": {
+          "metric": "height",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "target_anchor": 0.43852231866406155,
+          "reference_anchor": 0.25282760136281285,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "9e35adc20ac702e799cde01c": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "height": 0
+      },
+      "axes": {
+        "height": {
+          "metric": "height",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "target_anchor": 0.25282760136281285,
+          "reference_anchor": 0.43852231866406155,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "8913883e93920c8dd32b8aca": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "speed": 3,
+        "acceleration": 3
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "higher",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 158.0,
+          "reference_anchor": 212.0,
+          "target_starts": 13,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "target_anchor": 0.003074565964986938,
+          "reference_anchor": 0.0011382722078696424,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "afa9d6c141a72da396759d8e": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "speed": 3,
+        "acceleration": 0
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "higher",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 158.0,
+          "reference_anchor": 212.0,
+          "target_starts": 13,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 0.0011382722078696424,
+          "reference_anchor": 0.003074565964986938,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "761788cf1db81e68b6455580": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "speed": 0,
+        "acceleration": 3
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "lower",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 212.0,
+          "reference_anchor": 158.0,
+          "target_starts": 17,
+          "reference_starts": 13,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "target_anchor": 0.003074565964986938,
+          "reference_anchor": 0.0011382722078696424,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "ec012e2d7e892ae9fba61c6c": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "speed": 0,
+        "acceleration": 0
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "lower",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 212.0,
+          "reference_anchor": 158.0,
+          "target_starts": 17,
+          "reference_starts": 13,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 0.0011382722078696424,
+          "reference_anchor": 0.003074565964986938,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "708916066a8344c28ebc400c": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "speed": 3,
+        "height": 3
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "higher",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 158.0,
+          "reference_anchor": 212.0,
+          "target_starts": 13,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "target_anchor": 0.43852231866406155,
+          "reference_anchor": 0.25282760136281285,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "eac04fae947e43e219321854": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "speed": 3,
+        "height": 0
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "higher",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 158.0,
+          "reference_anchor": 212.0,
+          "target_starts": 13,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "target_anchor": 0.25282760136281285,
+          "reference_anchor": 0.43852231866406155,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "c2be1763449813abe7bb4fd9": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "speed": 0,
+        "height": 3
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "lower",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 212.0,
+          "reference_anchor": 158.0,
+          "target_starts": 17,
+          "reference_starts": 13,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "target_anchor": 0.43852231866406155,
+          "reference_anchor": 0.25282760136281285,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "9ce920c674364f36fd7bd8fd": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "speed": 0,
+        "height": 0
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "lower",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 212.0,
+          "reference_anchor": 158.0,
+          "target_starts": 17,
+          "reference_starts": 13,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "target_anchor": 0.25282760136281285,
+          "reference_anchor": 0.43852231866406155,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "de4625cad5baecec70d9fbf5": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "acceleration": 3,
+        "height": 3
+      },
+      "axes": {
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "target_anchor": 0.003074565964986938,
+          "reference_anchor": 0.0011382722078696424,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "target_anchor": 0.43852231866406155,
+          "reference_anchor": 0.25282760136281285,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "08be22d5124a88a85470303a": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "acceleration": 3,
+        "height": 0
+      },
+      "axes": {
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "target_anchor": 0.003074565964986938,
+          "reference_anchor": 0.0011382722078696424,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "target_anchor": 0.25282760136281285,
+          "reference_anchor": 0.43852231866406155,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "62879679e702dc5e13368897": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "acceleration": 0,
+        "height": 3
+      },
+      "axes": {
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 0.0011382722078696424,
+          "reference_anchor": 0.003074565964986938,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "target_anchor": 0.43852231866406155,
+          "reference_anchor": 0.25282760136281285,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "729563de37d23fb8fe3d77d9": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "acceleration": 0,
+        "height": 0
+      },
+      "axes": {
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 0.0011382722078696424,
+          "reference_anchor": 0.003074565964986938,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "target_anchor": 0.25282760136281285,
+          "reference_anchor": 0.43852231866406155,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "8dadc7099fc93a625f2653d0": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "speed": 3,
+        "acceleration": 3,
+        "height": 3
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "higher",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 158.0,
+          "reference_anchor": 212.0,
+          "target_starts": 13,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "target_anchor": 0.003074565964986938,
+          "reference_anchor": 0.0011382722078696424,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "target_anchor": 0.43852231866406155,
+          "reference_anchor": 0.25282760136281285,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "e2249d04965a9e02e279cf0c": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "speed": 3,
+        "acceleration": 3,
+        "height": 0
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "higher",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 158.0,
+          "reference_anchor": 212.0,
+          "target_starts": 13,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "target_anchor": 0.003074565964986938,
+          "reference_anchor": 0.0011382722078696424,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "target_anchor": 0.25282760136281285,
+          "reference_anchor": 0.43852231866406155,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "3aefc518189e8e5f5c535634": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "speed": 3,
+        "acceleration": 0,
+        "height": 3
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "higher",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 158.0,
+          "reference_anchor": 212.0,
+          "target_starts": 13,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 0.0011382722078696424,
+          "reference_anchor": 0.003074565964986938,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "target_anchor": 0.43852231866406155,
+          "reference_anchor": 0.25282760136281285,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "a61560ee7ee2ae93c496119d": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "speed": 3,
+        "acceleration": 0,
+        "height": 0
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "higher",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 158.0,
+          "reference_anchor": 212.0,
+          "target_starts": 13,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 0.0011382722078696424,
+          "reference_anchor": 0.003074565964986938,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "target_anchor": 0.25282760136281285,
+          "reference_anchor": 0.43852231866406155,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "4724b5cc7151237c95a36006": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "speed": 0,
+        "acceleration": 3,
+        "height": 3
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "lower",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 212.0,
+          "reference_anchor": 158.0,
+          "target_starts": 17,
+          "reference_starts": 13,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "target_anchor": 0.003074565964986938,
+          "reference_anchor": 0.0011382722078696424,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "target_anchor": 0.43852231866406155,
+          "reference_anchor": 0.25282760136281285,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "a0cbda3dc7c62dc52fef84f6": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "speed": 0,
+        "acceleration": 3,
+        "height": 0
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "lower",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 212.0,
+          "reference_anchor": 158.0,
+          "target_starts": 17,
+          "reference_starts": 13,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "target_anchor": 0.003074565964986938,
+          "reference_anchor": 0.0011382722078696424,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "target_anchor": 0.25282760136281285,
+          "reference_anchor": 0.43852231866406155,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "31ec222d2e5bbff25961b940": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "target_levels": {
+        "speed": 0,
+        "acceleration": 0,
+        "height": 3
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "lower",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 212.0,
+          "reference_anchor": 158.0,
+          "target_starts": 17,
+          "reference_starts": 13,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 0.0011382722078696424,
+          "reference_anchor": 0.003074565964986938,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "higher",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "target_anchor": 0.43852231866406155,
+          "reference_anchor": 0.25282760136281285,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    },
+    "ffa3dc1a283ac91dc4ae3dc4": {
+      "mission": "chocolate_pudding_114",
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "target_levels": {
+        "speed": 0,
+        "acceleration": 0,
+        "height": 0
+      },
+      "axes": {
+        "speed": {
+          "metric": "speed",
+          "direction": "lower",
+          "quality_sign": 1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 3,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 212.0,
+          "reference_anchor": 158.0,
+          "target_starts": 17,
+          "reference_starts": 13,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "acceleration": {
+          "metric": "acceleration",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 0,
+            "height": 2
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 2
+          },
+          "target_anchor": 0.0011382722078696424,
+          "reference_anchor": 0.003074565964986938,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        },
+        "height": {
+          "metric": "height",
+          "direction": "lower",
+          "quality_sign": -1,
+          "target_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 0
+          },
+          "reference_levels": {
+            "speed": 0,
+            "acceleration": 3,
+            "height": 3
+          },
+          "target_anchor": 0.25282760136281285,
+          "reference_anchor": 0.43852231866406155,
+          "target_starts": 17,
+          "reference_starts": 17,
+          "matched_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_target_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "used_reference_starts": [
+            "start_000000",
+            "start_000003",
+            "start_000004",
+            "start_000005",
+            "start_000006",
+            "start_000007",
+            "start_000008",
+            "start_000009",
+            "start_000010",
+            "start_000011",
+            "start_000012",
+            "start_000013",
+            "start_000015",
+            "start_000016",
+            "start_000017",
+            "start_000018",
+            "start_000019"
+          ],
+          "valid": true,
+          "reason": "ok"
+        }
+      }
+    }
+  },
+  "source_root": "/Users/josephtennyson/.cache/huggingface/hub/datasets--329H--329/snapshots/306a73e32ada6d92d5a942503a1479319337c0eb/pudding_grid_329"
+}

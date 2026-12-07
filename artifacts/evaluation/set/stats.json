@@ -1,0 +1,11 @@
+{
+  "cases": 260,
+  "starts": 10,
+  "cases_by_axis_count": {
+    "1": 60,
+    "2": 120,
+    "3": 80
+  },
+  "unique_prompts": 249,
+  "language_source": "fresh per-case LLM calls; no overlap/uniqueness checks"
+}

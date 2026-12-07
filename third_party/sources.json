@@ -1,0 +1,23 @@
+{
+  "fpl": {
+    "revision": "dfb62a85374d6cd6d312ab86b7fa030161da0ce9",
+    "url": "https://raw.githubusercontent.com/freeform-pl/fpl/dfb62a85374d6cd6d312ab86b7fa030161da0ce9/diffusion_policy/reward_model/state_reward_model.py",
+    "sha256": "cecaaffb2968126438ed4b4101c1c00e6b80fe4fa0049a67a052bc4c137a9063",
+    "license": "No license file at pinned revision; source is fetched into an ignored path, not redistributed."
+  },
+  "libero_perm": {
+    "url": "https://github.com/tasl-lab/LIBERO-PeRM",
+    "revision": "712c808f4836046fb63df190a49f4cc00d09b9ec",
+    "license": "MIT; submodule and exact metric snapshot retain upstream LICENSE"
+  },
+  "openpi": {
+    "url": "https://github.com/Physical-Intelligence/openpi",
+    "revision": "215abfb217dbac7d5f1273282331b9b1866c0479",
+    "license": "Apache-2.0; external pinned runtime"
+  },
+  "neurips_style": {
+    "url": "https://media.neurips.cc/Conferences/NeurIPS2025/Styles.zip",
+    "sha256": "67a960f35da6fecb5a0ce0202fa400459f4c8bb6c294f1a3fdd82fbbd39244c2",
+    "note": "Unmodified official style with attribution preserved."
+  }
+}

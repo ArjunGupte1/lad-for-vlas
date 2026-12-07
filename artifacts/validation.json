@@ -1,0 +1,58 @@
+{
+  "date": "2026-12-05",
+  "scope": "CPU tests and report validation.",
+  "checks": {
+    "full_cpu_suite": {
+      "command": "CUDA_VISIBLE_DEVICES='' JAX_PLATFORMS=cpu PYTHONPATH=\"$PWD/preference_pipeline:$PWD/vla_dpo:$PWD\" LIBERO_PERM_ROOT=\"$PWD/third_party/metric_snapshot\" python -m pytest -q preference_pipeline/tests vla_dpo/test_dpo.py vla_dpo/test_train_dataset.py tests",
+      "passed": 171,
+      "subtests_passed": 2,
+      "seconds": 36.0,
+      "environment": "Existing Python 3.12 simulator environment with CPU report/JAX test dependencies; all tensor tests used CPU."
+    },
+    "fresh_cpu_quickstart": {
+      "passed": true,
+      "environment": "Python 3.12 venv installed from requirements/report-lock.txt",
+      "result": "Rebuilt training-only anchors and all four recorded profile scores; no network or model required during analysis."
+    },
+    "static_analysis": {
+      "tool": "pyflakes 3.4.0",
+      "result": "No findings in scripts, src, vla_dpo, tests, pipeline modules, or modal_eval.py."
+    },
+    "dependencies": {
+      "command": "python -m pip check",
+      "result": "No broken requirements found."
+    },
+    "report": {
+      "build": "Tectonic",
+      "pages": 9,
+      "main_text_pages": 8,
+      "references_begin": 9,
+      "visual_check": "All pages rendered and inspected; no clipping or overlap. Official NeurIPS 2025 style unmodified."
+    },
+    "state_level_statistics": {
+      "passed": true,
+      "unit": "initial-state average within request group",
+      "n_starts": 10,
+      "groups": [
+        "overall",
+        "single",
+        "multi_nonconflicting",
+        "multi_conflicting"
+      ],
+      "error_bars": "mean +/- 1 sample standard error",
+      "intervals": "95% Student-t intervals using df=9; no clipping",
+      "paired_tests": "two-sided; Holm correction for six policy pairs within group and metric",
+      "primary_metric": "discrete_mean",
+      "secondary_metric": "continuous_mean",
+      "tests": "Sample variance/SE, failure gating, state weighting, pairing order, Holm adjustment, zero variance, 6/10/10 cases per state and n=10."
+    }
+  },
+  "not_run": [
+    "GPU image build",
+    "model retraining",
+    "policy inference",
+    "new simulator trajectories",
+    "new language-model requests"
+  ],
+  "external_artifacts": "CPU result reproduction uses bundled artifacts. LAD training uses public base weights, teacher weights and a teacher-action cache. Fresh policy inference uses the published checkpoints. Both model workflows require the user's own approved PaliGemma tokenizer access. See the README for downloads, compute and the later public-input GPU smoke test."
+}

@@ -1,0 +1,31 @@
+provider: openai
+model: null
+concurrency: 8
+seed: 329
+hf:
+  dataset_card: true
+  repo_id: null
+  private: true
+  prefix: pudding
+max_prompts_per_request: 3
+max_duplicate_attempts: 3
+percentile_gap: 10
+thresholds: null
+system_prompt: |
+  Rewrite the robot task and list of preferences into a natural-language instruction that conveys the preferences implicitly.
+
+  Guidelines:
+  - Preserve all objects, destinations, and required actions.
+  - Convey every preference indirectly through context, intent, or manner.
+  - Ensure the intended preferences remain clear and unambiguous.
+  - Do not introduce unrelated preferences, constraints, or actions.
+  - Preserve distinctions between speed and acceleration.
+  - Use the examples as stylistic guidance. Do not duplicate their wording.
+
+  Return only the rewritten instruction, without labels or explanations.
+
+  Input: {"task":"Place the red bowl on the shelf.","preferences":["Move quickly"]}
+  Output: Put the red bowl on the shelf—I'm running short on time!
+
+  Input: {"task":"Move the toy into the box.","preferences":["Accelerate gently","Use a lower path"]}
+  Output: Ease the toy into motion and carry it close to the surface into the box.

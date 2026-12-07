@@ -1,0 +1,41 @@
+{
+  "split": "train",
+  "reference": "opposite_axis",
+  "within_start": "median",
+  "target_percentile": 50,
+  "reference_percentile": 50,
+  "min_starts": 2,
+  "match_starts": false,
+  "thresholds": [
+    25,
+    50,
+    75,
+    95
+  ],
+  "scores": [
+    0,
+    0.25,
+    0.5,
+    1
+  ],
+  "conflicts": [
+    {
+      "speed": "higher",
+      "acceleration": "lower"
+    },
+    {
+      "speed": "lower",
+      "acceleration": "higher"
+    },
+    {
+      "speed": "higher",
+      "height": "higher"
+    },
+    {
+      "speed": "lower",
+      "height": "lower"
+    }
+  ],
+  "anchor_mode": "single_axis",
+  "continuous_scoring": false
+}

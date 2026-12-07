@@ -1,0 +1,16 @@
+grid_mode: individual
+missions:
+- missions/chocolate_pudding.yaml
+seed: 7331
+num_starts: 1
+workers: 1
+max_attempts_per_preference: 2
+max_reference_attempts: 2
+video: true
+camera_size: 256
+renderer: auto
+simulator_python: null
+attempt_timeout_seconds: 600
+output: outputs/grid_smoke_7331_tuned
+hf:
+  repo_id: null

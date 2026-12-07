@@ -1,0 +1,20 @@
+# Tested native Apple Silicon Python 3.12 simulator environment.
+# Linux users should also consult upstream INSTALL.md for renderer/system libraries.
+numpy==1.26.4
+mujoco==3.3.1
+robosuite==1.4.0
+ompl==1.7.0
+scipy==1.13.1
+opencv-python==4.11.0.86
+bddl==1.0.1
+gym==0.25.2
+matplotlib>=3.9,<4
+gitpython>=3.1,<4
+termcolor>=2,<4
+scikit-image==0.24.0
+tifffile==2024.8.30
+torch==2.10.0
+future>=1,<2
+nltk>=3.9,<4
+easydict>=1.13,<2
+defusedxml>=0.7,<1

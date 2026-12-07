@@ -1,0 +1,70 @@
+# Remote runtimes are pinned; prepare_eval_inference.sh checks them out outside this repo.
+sources:
+  native_revision: 2d7ca3a729a90c8625a5c422f418303403365ec3
+  openpi_revision: 175c8cc5ec2514964a1c772018086f4f90b43ac7
+  openpi_runtime_revision: 215abfb217dbac7d5f1273282331b9b1866c0479
+
+modal:
+  gpu: H100                 # Override at launch with PERM_EVAL_GPU=L40S, H100, etc.
+  cpu: 14
+  memory_mb: 57344
+  timeout_seconds: 43200
+  data_volume: 329H
+  checkpoint_volume: cs329h-dpo-checkpoints
+  results_volume: 329H-eval-results
+
+server:
+  max_batch: 8
+  batch_wait_ms: 20
+  seed: 0
+
+rollout:
+  workers: 8
+  max_steps: 600
+  first_action_index: null   # Native profile: FPL=1, released LIBERO=0.
+  execute_steps: null        # Native profile: FPL=8, released LIBERO=5.
+  renderer: osmesa           # CPU rendering, as the archived branch runs.
+  max_reset_attempts: 2      # Total attempts, each in a fresh process; then abort the eval.
+  settled_state_atol: 1.0e-6 # Absolute tolerance when the eval set includes settled values.
+  strict_settled_state: false # Legacy hash-only mismatches are recorded, not assumed small.
+  video: false
+
+profiles:
+  fpl-english:
+    kind: fpl
+    conditioning: english
+    checkpoint: /data/fpl_model_runs/pi05_fpl_pudding_grid_329_rm-68e8c608_n1092_lora16-32_H16_bs32_lr0.0001_steps11010_bf16_train900_v1_20261201-115604/final
+    expected_sha256:
+      trainable_weights.safetensors: fdb834925d6c35f0bf31c58096fe754f34ce1391833827c2925ab9e324402fd3
+      fpl_train_stats.json: 8086bcae3c77d41dc05ebe1759912c3eb3e9855d158670d92e79de55f518e579
+  fpl-numeric:
+    kind: fpl
+    conditioning: numeric
+    target: 0.9              # Requested axes +/-target, unspecified axes 0.
+    target_mode: percentile       # fixed keeps +/-target; percentile uses training reward-score quantiles below.
+    target_split: train     # Preserve checkpoint normalization; select percentiles from training episodes only.
+    target_scores_file: artifacts/evaluation/fpl-numeric-p05p95/fpl_scores.json
+    target_scores_sha256: afb02721a30cad1cc327a0ed6a1fe50e40f22e991b35d0cc7fdd310106f842b1
+    target_percentiles:
+      speed: {lower: 5, higher: 95}
+      acceleration: {lower: 5, higher: 95}
+      height: {lower: 5, higher: 95}
+    checkpoint: /data/fpl_model_runs/pi05_fpl_pudding_grid_329_rm-68e8c608_n1092_lora16-32_H16_bs32_lr0.0001_steps11010_bf16_train900_v1_20261201-115604/final
+    expected_sha256:
+      trainable_weights.safetensors: fdb834925d6c35f0bf31c58096fe754f34ce1391833827c2925ab9e324402fd3
+      fpl_train_stats.json: 8086bcae3c77d41dc05ebe1759912c3eb3e9855d158670d92e79de55f518e579
+  distilled-english:
+    kind: fpl
+    conditioning: english
+    checkpoint: /out/distill-overnight-1203-v1/A/checkpoints/step-012600
+    expected_sha256:
+      trainable_weights.safetensors: d92cb1e73645309a04af97e3863d94d84f67d8ab72e9671c266262a3222a7e18
+      fpl_train_stats.json: 8086bcae3c77d41dc05ebe1759912c3eb3e9855d158670d92e79de55f518e579
+  pi05-libero-english:
+    kind: pi05_libero
+    conditioning: english
+    checkpoint: /data/pi05_libero
+    expected_sha256:
+      model.safetensors: 0f8c489e37b01c72251c45f2e73595894f3933fc6297f4f1cf95fc8737db4c74
+      config.json: 62217bb9056556caf0b98fa6b9252957fe71eda9c71ad4c059423243dad36ae6
+      assets/physical-intelligence/libero/norm_stats.json: b3a44bb2810436fb62917decaea58bd4d9110255df527dea21e8fd40c960bd84

@@ -1,0 +1,65 @@
+# Reward-model training (FPL StateRewardModel + Bradley-Terry) with the HF Trainer.
+# Local default: a small subset read straight from the Hub. Modal runs use modal_smoke.yaml / modal_full.yaml.
+# Run from the repo root: python3 -m src.reward_model.train_reward_model [--config-name NAME] [overrides]
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+data:
+  # Canonical dataset: local path (relative to the repo root) or hf://datasets/<repo>/<dir>.
+  data_root: hf://datasets/329H/329/pudding_grid_329
+  pairs_file: fpl/ceb52dc4394c/pairs.jsonl
+  obs_key: robot_states
+  # null = all starts; the local default uses one small train start and one validation start.
+  start_ids: [start_000016, start_000001]
+  max_seq_len: null         # null -> longest (strided) trajectory
+  stride: 1
+  num_read_threads: 4       # parallel HDF5 reads (I/O bound)
+  cache_dir: null           # directory for a one-file states cache (null = always read the HDF5s)
+
+model:                      # FPL StateRewardModel sizes
+  embed_dim: 128
+  num_heads: 4
+  num_layers: 4
+  ffn_dim: 512
+  dropout: 0.1
+
+training:                   # FPL settings
+  num_train_epochs: 100
+  max_steps: -1             # > 0 stops early (smoke runs)
+  per_device_train_batch_size: 64
+  per_device_eval_batch_size: 64
+  gradient_accumulation_steps: 1
+  learning_rate: 1.0e-4
+  weight_decay: 1.0e-4
+  optim: adamw_torch
+  lr_scheduler_type: constant
+  max_grad_norm: 0.0        # 0 = no clipping
+  eval_strategy: epoch      # epoch | steps (evaluation and checkpoints)
+  eval_steps: null          # with eval_strategy=steps
+  logging_steps: 10
+  save_total_limit: 2
+  seed: 0                   # training and A/B swaps
+  dataloader_num_workers: 0
+  num_threads: 2            # torch CPU threads; keep below the core count on the laptop
+  torch_compile: false
+
+precision: fp32             # fp32 | fp16 | bf16
+device: auto                # auto | cpu | cuda
+deepspeed: null             # null or a DeepSpeed JSON, e.g. src/reward_model/configs/ds_configs/zero1.json
+
+wandb:
+  project: fpl_reward_model
+  mode: disabled              # online | offline | disabled
+
+output:
+  root: trained_models/reward_model   # run folders: <key settings>_v<version>_<timestamp>
+  launch_id: null           # set by the Modal launcher: a retried launch reuses and resumes its run folder
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false

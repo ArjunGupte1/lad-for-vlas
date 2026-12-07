@@ -1,0 +1,510 @@
+{
+  "schema_version": 4,
+  "dataset_root": "hf://datasets/joseph-tennyson/329H@d6c346d8e0672f4b84d9ed0e2d32b5d8c8b086b0/pudding_grid_329",
+  "total": {
+    "trajectory_pairs": 32800,
+    "ties": 52386,
+    "ties/1_axes": 37162,
+    "records": 569660,
+    "wins": 517274,
+    "wins/1_axes": 159638,
+    "wins/2_axes": 250340,
+    "wins_with_tied_axes": 193208,
+    "wins/3_axes": 107296,
+    "unique_pairs_with_ties": 15288,
+    "unique_pairs_with_wins": 32629,
+    "ties/2_axes": 13856,
+    "ties/3_axes": 1368,
+    "filtered_ties": 0
+  },
+  "by_request": {
+    "ebf857402c971456890f1e3b": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        }
+      ],
+      "wins": 27438,
+      "ties": 5362
+    },
+    "bc075ce1e43073aae5c4eafc": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        }
+      ],
+      "wins": 27438,
+      "ties": 5362
+    },
+    "73bab86937172498924784f3": {
+      "preferences": [
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        }
+      ],
+      "wins": 27373,
+      "ties": 5427
+    },
+    "da4619a30d4e58158d312ddf": {
+      "preferences": [
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        }
+      ],
+      "wins": 27373,
+      "ties": 5427
+    },
+    "f1f1241e20546183331e16e5": {
+      "preferences": [
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "wins": 25008,
+      "ties": 7792
+    },
+    "9e35adc20ac702e799cde01c": {
+      "preferences": [
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "wins": 25008,
+      "ties": 7792
+    },
+    "8913883e93920c8dd32b8aca": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        }
+      ],
+      "wins": 27737,
+      "ties": 1097
+    },
+    "761788cf1db81e68b6455580": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        }
+      ],
+      "wins": 12561,
+      "ties": 1097
+    },
+    "afa9d6c141a72da396759d8e": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        }
+      ],
+      "wins": 12561,
+      "ties": 1097
+    },
+    "ec012e2d7e892ae9fba61c6c": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        }
+      ],
+      "wins": 27737,
+      "ties": 1097
+    },
+    "708916066a8344c28ebc400c": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "wins": 16452,
+      "ties": 1199
+    },
+    "c2be1763449813abe7bb4fd9": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "wins": 25905,
+      "ties": 1199
+    },
+    "eac04fae947e43e219321854": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "wins": 25905,
+      "ties": 1199
+    },
+    "9ce920c674364f36fd7bd8fd": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "wins": 16452,
+      "ties": 1199
+    },
+    "de4625cad5baecec70d9fbf5": {
+      "preferences": [
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "wins": 19840,
+      "ties": 1168
+    },
+    "729563de37d23fb8fe3d77d9": {
+      "preferences": [
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "wins": 19840,
+      "ties": 1168
+    },
+    "8dadc7099fc93a625f2653d0": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "wins": 14927,
+      "ties": 171
+    },
+    "4724b5cc7151237c95a36006": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "wins": 10900,
+      "ties": 171
+    },
+    "a61560ee7ee2ae93c496119d": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "wins": 10900,
+      "ties": 171
+    },
+    "ffa3dc1a283ac91dc4ae3dc4": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "wins": 14927,
+      "ties": 171
+    },
+    "08be22d5124a88a85470303a": {
+      "preferences": [
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "wins": 22675,
+      "ties": 1168
+    },
+    "62879679e702dc5e13368897": {
+      "preferences": [
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "wins": 22675,
+      "ties": 1168
+    },
+    "e2249d04965a9e02e279cf0c": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "wins": 21498,
+      "ties": 171
+    },
+    "31ec222d2e5bbff25961b940": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "wins": 21498,
+      "ties": 171
+    },
+    "a0cbda3dc7c62dc52fef84f6": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "lower"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "higher"
+        },
+        {
+          "axis": "height",
+          "direction": "lower"
+        }
+      ],
+      "wins": 6323,
+      "ties": 171
+    },
+    "3aefc518189e8e5f5c535634": {
+      "preferences": [
+        {
+          "axis": "speed",
+          "direction": "higher"
+        },
+        {
+          "axis": "acceleration",
+          "direction": "lower"
+        },
+        {
+          "axis": "height",
+          "direction": "higher"
+        }
+      ],
+      "wins": 6323,
+      "ties": 171
+    }
+  },
+  "gap_distributions": {
+    "chocolate_pudding_114": {
+      "ties": {
+        "speed": {
+          "count": 21276,
+          "raw": {
+            "p10": 1.0,
+            "p16": 1.0,
+            "median": 4.0,
+            "p84": 6.0,
+            "p90": 7.0
+          },
+          "threshold_units": {
+            "p10": 0.13333333333333333,
+            "p16": 0.13333333333333333,
+            "median": 0.5333333333333333,
+            "p84": 0.8,
+            "p90": 0.9333333333333333
+          }
+        },
+        "height": {
+          "count": 26420,
+          "raw": {
+            "p10": 0.0003447928063894379,
+            "p16": 0.0005546556532256286,
+            "median": 0.001994992338702095,
+            "p84": 0.005246694158959738,
+            "p90": 0.006150491770110085
+          },
+          "threshold_units": {
+            "p10": 0.012790167987123761,
+            "p16": 0.020575078273967637,
+            "median": 0.07400469694313885,
+            "p84": 0.19462731944111625,
+            "p90": 0.22815389847280745
+          }
+        },
+        "acceleration": {
+          "count": 21282,
+          "raw": {
+            "p10": 3.376253369295019e-05,
+            "p16": 5.0707538980682663e-05,
+            "median": 0.00015613911710872898,
+            "p84": 0.0002587760545010858,
+            "p90": 0.0002782535094009986
+          },
+          "threshold_units": {
+            "p10": 0.10887746564524248,
+            "p16": 0.16352174228194455,
+            "median": 0.5035176421736925,
+            "p84": 0.8345013807312819,
+            "p90": 0.8973123044021207
+          }
+        }
+      },
+      "wins": {
+        "acceleration": {
+          "count": 327668,
+          "raw": {
+            "p10": 0.0001567489958707981,
+            "p16": 0.00025584918541832137,
+            "median": 0.000948676477299542,
+            "p84": 0.0020876918660276155,
+            "p90": 0.0024944193346485423
+          },
+          "threshold_units": {
+            "p10": 0.5054843800544698,
+            "p16": 0.8250628092394349,
+            "median": 3.0592932244062587,
+            "p84": 6.732391635309525,
+            "p90": 8.04400694221992
+          }
+        },
+        "height": {
+          "count": 327056,
+          "raw": {
+            "p10": 0.0013772162315065506,
+            "p16": 0.002666451696428651,
+            "median": 0.06341621377129242,
+            "p84": 0.12858526225097017,
+            "p90": 0.1818351905501247
+          },
+          "threshold_units": {
+            "p10": 0.05108815099717205,
+            "p16": 0.09891263534179787,
+            "median": 2.3524389494543354,
+            "p84": 4.769899703187811,
+            "p90": 6.745217968613622
+          }
+        },
+        "speed": {
+          "count": 327482,
+          "raw": {
+            "p10": 4.0,
+            "p16": 6.0,
+            "median": 22.0,
+            "p84": 46.0,
+            "p90": 54.0
+          },
+          "threshold_units": {
+            "p10": 0.5333333333333333,
+            "p16": 0.8,
+            "median": 2.933333333333333,
+            "p84": 6.133333333333334,
+            "p90": 7.2
+          }
+        }
+      }
+    }
+  },
+  "gap_weighting": "one observation per emitted request-axis (FPL: pair-axis)",
+  "prompt_manifest": "/Users/josephtennyson/Desktop/classes/329/329H/preference_pipeline/outputs/postprocess_ceb52dc4394c/language/rewritten.jsonl",
+  "label_convention": "1=A wins; 0=B wins; 0.5=tie",
+  "filter_ties": false,
+  "count_scope": "wins/ties count all candidates; records counts written rows",
+  "fpl_orientation": null
+}

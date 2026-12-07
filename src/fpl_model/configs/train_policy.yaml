@@ -1,0 +1,73 @@
+# FPL policy training (pi0.5 + LoRA, score-dictionary prompts) with the HF Trainer. Settings: FPL's pi05_droid_finetune
+# (docs/fpl_model_training.md section 4.2). Runs on Modal (modal_train_smoke.yaml / modal_train.yaml); the model does
+# not fit on the laptop. Run from the repo root: python -m src.fpl_model.train_policy [--config-name NAME] [overrides]
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+data:
+  # A database built by build_database.py (required).
+  database_dir: ???
+  image_size: 224
+  decimal_places: 1             # FPL rounds the prompt scores to one decimal place
+  axis_dropout: 0.0             # optional stage: probability of leaving each axis out of a training prompt
+  eval_split: validation
+  max_eval_frames: 2048         # fixed random subset of the evaluation split
+
+model:
+  base_checkpoint: /data/pi05_base                       # openpi pi05_base weights in PyTorch format
+  tokenizer_dir: /data/tokenizers/paligemma-3b-pt-224    # google/paligemma-3b-pt-224 tokenizer, cached once
+  chunk_size: 16                # FPL action horizon
+  n_action_steps: 8             # actions executed per chunk at inference (openpi DROID open_loop_horizon)
+  dtype: bfloat16               # dtype of the frozen weights; the trained weights are fp32
+  gradient_checkpointing: false  # off: faster, and the profile shows the memory to spare
+  tokenizer_max_length: 80      # longest prompt is 75 tokens (task, extreme z-scores, 8 state bins); FPL pads to 200
+  vlm_lora_rank: 16             # openpi gemma_2b_lora
+  vlm_lora_alpha: 16
+  expert_lora_rank: 32          # openpi gemma_300m_lora
+  expert_lora_alpha: 32
+
+training:                       # FPL pi05_droid_finetune / openpi defaults, except the run length
+  num_epochs: 2                 # passes over the training frames (FPL: 60k steps at batch 32, ~8 passes)
+  max_steps: null               # null = from num_epochs; set for short runs (smoke)
+  # Effective batch 32 (FPL) as 16 x 2: without gradient checkpointing an H100 fits 16 samples per step.
+  per_device_train_batch_size: 16
+  per_device_eval_batch_size: 32
+  gradient_accumulation_steps: 2
+  learning_rate: 1.0e-4         # peak; FPL/openpi use 2.5e-5 for a full fine-tune, LoRA needs a larger step
+  warmup_steps: 1000
+  decay_steps: null             # cosine to decay_lr by this step, then constant (null = the last step)
+  decay_lr: 1.0e-5              # 0.1 x peak, as openpi (2.5e-6 / 2.5e-5)
+  adam_beta1: 0.9
+  adam_beta2: 0.95
+  adam_epsilon: 1.0e-8
+  weight_decay: 1.0e-10
+  max_grad_norm: 1.0
+  ema_decay: 0.99
+  eval_steps: 1000
+  save_steps: 1000
+  save_total_limit: null        # keep every checkpoint (~0.4 GB each) to pick the step from validation and rollouts
+  logging_steps: 50
+  seed: 0                       # also fixes the noise and flow times of every evaluation
+  dataloader_num_workers: 6
+  num_threads: 4
+
+precision: bf16                 # fp32 | bf16
+device: cuda
+
+wandb:
+  project: fpl_policy
+  mode: disabled                  # online | offline | disabled
+  run_id: null                  # an existing W&B run id to continue (a resumed launch)
+
+output:
+  root: /data/fpl_model_runs    # run folders: <key settings>_v<version>_<timestamp>
+  launch_id: null               # set by the Modal launcher: a relaunch with the same id resumes its run folder
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false

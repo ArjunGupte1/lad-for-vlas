@@ -1,0 +1,26 @@
+{
+  "schema_version": 3,
+  "dataset_root": "hf://datasets/joseph-tennyson/329H@d6c346d8e0672f4b84d9ed0e2d32b5d8c8b086b0/pudding_grid_329",
+  "source_manifest": "generation/trajectories.jsonl",
+  "source_hash": "f057c48ca7ee26523a70cbbc2f3cbd3795b9c854caf0f01de95360e97fe7469f",
+  "threshold_hash": "f991aba68c1dbc7d5babd806452018e52919cfa8ff90d43c4d256d8e7d05a6ad",
+  "config": {
+    "provider": "openai",
+    "model": null,
+    "concurrency": 8,
+    "seed": 329,
+    "hf": {
+      "dataset_card": true,
+      "repo_id": null,
+      "private": true,
+      "prefix": "pudding"
+    },
+    "max_prompts_per_request": 40,
+    "max_duplicate_attempts": 3,
+    "percentile_gap": 10,
+    "thresholds": "/Users/josephtennyson/Desktop/classes/329/329H/preference_pipeline/outputs/postprocess_ceb52dc4394c/calibration/tie_thresholds.json",
+    "system_prompt": "Rewrite the robot task and list of preferences into a natural-language instruction that conveys the preferences implicitly.\n\nGuidelines:\n- Preserve all objects, destinations, and required actions.\n- Convey every preference indirectly through context, intent, or manner.\n- Ensure the intended preferences remain clear and unambiguous.\n- Do not introduce unrelated preferences, constraints, or actions.\n- Preserve distinctions between speed and acceleration.\n- Use the examples as stylistic guidance. Do not duplicate their wording.\n\nReturn only the rewritten instruction, without labels or explanations.\n\nInput: {\"task\":\"Place the red bowl on the shelf.\",\"preferences\":[\"Move quickly\"]}\nOutput: Put the red bowl on the shelf\u2014I'm running short on time!\n\nInput: {\"task\":\"Move the toy into the box.\",\"preferences\":[\"Accelerate gently\",\"Use a lower path\"]}\nOutput: Ease the toy into motion and carry it close to the surface into the box.\n"
+  },
+  "model": "gpt-6-luna",
+  "fake": false
+}

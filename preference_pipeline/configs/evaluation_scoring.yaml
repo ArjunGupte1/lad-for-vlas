@@ -1,0 +1,19 @@
+# Only expert generation/trajectories.jsonl is used. --split all is an explicit override.
+continuous_scoring: false  # Reporting only: true uses median-normalized 0-100 scores instead of buckets.
+split: train
+anchor_mode: single_axis  # Or single_axis: one shared low/high pair per axis, other expert axes at baseline.
+reference: opposite_axis  # Hold other requested axes at their targets; flip only scored axis.
+match_starts: false      # Use all available starts per pool; true restricts both to their intersection.
+within_start: median     # Aggregate unrequested-axis grid cells within each start; or mean.
+target_percentile: 50    # Median across all available training starts in this combination.
+reference_percentile: 50
+min_starts: 2
+thresholds: [25, 50, 75, 95]  # Lower bounds; below 25 also receives the first score.
+scores: [0, 0.25, 0.5, 1]
+# Reporting only; may be changed without regenerating cases or inference.
+# A multi-axis request is conflicting if it contains any rule below.
+conflicts:
+  - {speed: higher, acceleration: lower}
+  - {speed: lower, acceleration: higher}
+  - {speed: higher, height: higher}
+  - {speed: lower, height: lower}

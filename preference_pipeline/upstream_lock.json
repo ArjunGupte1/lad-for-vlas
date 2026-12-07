@@ -1,0 +1,13 @@
+{
+  "repository": "https://github.com/tasl-lab/LIBERO-PeRM",
+  "commit": "712c808f4836046fb63df190a49f4cc00d09b9ec",
+  "files": {
+    "LICENSE": "4411665439ac69ecdbe3b1903bd2420c0f5c6f4fcd412222d77b9ea05097b60e",
+    "LIBERO/Preference/low_level/speed.py": "b43557ea50f1f438c68ea7e27af5535c7e1816c95c3361924436da8ba9608ee0",
+    "LIBERO/Preference/low_level/episode_trace.py": "e9a1f2cc2deb9bb8cb7d588587e247699fb29084be79afe7fecc1d0af74f75c7",
+    "LIBERO/Preference/low_level/transport_window.py": "f4f17702c4e2530ac93b3eec0e5c3c820ecfb0f7f436eb506bf4ccaeb4e37efb",
+    "LIBERO/Preference/low_level/motion_preference.py": "ae9f0c477af5913574bd7922232eb23ef39c0507d36ea59b4aa9f7adcb848a42",
+    "LIBERO/Preference/low_level/trajectory.py": "57aaf306586d3b25b7b16ddaa8ee3ee9dbcb80a57b99f3556807997186ea11bd"
+  },
+  "note": "Exact upstream files; loaded through a private namespace to bypass simulator-heavy package initializers."
+}

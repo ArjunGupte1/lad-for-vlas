@@ -1,0 +1,23 @@
+grid_mode: full
+missions: [missions/chocolate_pudding.yaml]
+seed: 329
+num_starts: 1
+workers: 1
+max_attempts_per_preference: 2
+max_reference_attempts: 2
+video: false
+camera_size: 256
+# "auto": GLFW on macOS, EGL elsewhere. Headless Linux generally requires EGL.
+renderer: auto
+# Null uses the Python running this command. Set a path for a separate simulator venv.
+simulator_python: null
+attempt_timeout_seconds: 600
+output: outputs/pudding_grid_tuned_329
+hf:
+  dataset_card: true  # Register load_dataset/viewer configurations at repo root
+  upload_batch_size: 10  # Successful trajectories per commit; flush remainder at shutdown
+  max_pending_uploads: 10  # Includes the active upload; generation pauses at this limit
+  keep_local: true  # HF uploads delete confirmed HDF5/videos; true keeps local copies
+  repo_id: null
+  private: true
+  prefix: pudding_grid_tuned_329

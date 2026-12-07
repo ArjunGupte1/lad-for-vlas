@@ -1,0 +1,7 @@
+# Optional CPU DPO tests; install with -c requirements/report-lock.txt.
+jax==0.5.3
+jaxlib==0.5.3
+ml_dtypes==0.5.3
+scipy==1.13.1
+opt_einsum==3.4.0
+# Install a platform-compatible torch build separately; tested CPU tensors with torch 2.10.0.

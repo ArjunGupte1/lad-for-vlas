@@ -1,0 +1,6 @@
+# Linux x86_64, CUDA 12.4, Python 3.12. Shares the native Docker image's dependency pins.
+--extra-index-url https://download.pytorch.org/whl/cu124
+-c ../docker/constraints-native.txt
+torch==2.6.0+cu124
+torchvision==0.21.0+cu124
+-r ../docker/requirements-lean-fpl.txt

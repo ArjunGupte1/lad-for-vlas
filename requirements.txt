@@ -1,0 +1,8 @@
+# CPU-only paper reproduction, Python 3.12. Direct dependencies pinned.
+numpy==1.26.4
+h5py==3.16.0
+PyYAML==6.0.4
+matplotlib==3.11.2
+tqdm==4.70.1
+pytest==9.2.0
+scipy==1.13.1

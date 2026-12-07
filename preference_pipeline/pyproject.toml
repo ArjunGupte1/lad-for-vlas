@@ -1,0 +1,25 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "perm-preference-pipeline"
+version = "0.1.0"
+requires-python = ">=3.10"
+dependencies = ["numpy>=1.24,<3", "h5py>=3.9,<4", "PyYAML>=6,<7", "mujoco>=3.3.1,<3.4", "tqdm>=4.66,<5"]
+
+[project.optional-dependencies]
+llm = ["openai>=2,<3", "python-dotenv>=1,<2"]
+hf = ["huggingface_hub>=0.30,<2", "python-dotenv>=1,<2", "datasets>=3,<5", "pyarrow>=21,<22", "pandas>=2,<3", "numpy>=1.24,<2"]
+test = ["pytest>=8,<10"]
+video = ["imageio>=2.34,<3", "imageio-ffmpeg>=0.5,<1"]
+
+[project.scripts]
+perm-pipeline = "perm_pipeline.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["perm_pipeline*"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]

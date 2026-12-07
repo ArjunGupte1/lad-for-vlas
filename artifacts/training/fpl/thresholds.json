@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "percentile_gap": 10.0,
+  "mission_config_hash": "11a84c0380befaa7473ffc7b4b952c1b8e2b88ef36554009e3d33f124378fc17",
+  "source_hash": "f057c48ca7ee26523a70cbbc2f3cbd3795b9c854caf0f01de95360e97fe7469f",
+  "thresholds": {
+    "chocolate_pudding_114": {
+      "speed": {
+        "p16": 169.0,
+        "p84": 220.0,
+        "threshold": 7.5,
+        "count": 1092,
+        "zero_spread": false
+      },
+      "acceleration": {
+        "p16": 0.001362070178159121,
+        "p84": 0.00347072716931396,
+        "threshold": 0.0003100966163462998,
+        "count": 1092,
+        "zero_spread": false
+      },
+      "height": {
+        "p16": 0.25141959135372294,
+        "p84": 0.4347315764510685,
+        "threshold": 0.026957644867256703,
+        "count": 1092,
+        "zero_spread": false
+      }
+    }
+  },
+  "source_manifest": "generation/trajectories.jsonl",
+  "dataset_root": "hf://datasets/joseph-tennyson/329H@d6c346d8e0672f4b84d9ed0e2d32b5d8c8b086b0/pudding_grid_329"
+}

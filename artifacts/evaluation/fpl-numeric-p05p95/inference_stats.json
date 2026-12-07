@@ -1,0 +1,11 @@
+{
+  "batches": 3772,
+  "requests": 6919,
+  "inference_seconds": 2152.0804553409976,
+  "mean_batch_size": 1.834305408271474,
+  "completed_this_invocation": 260,
+  "total_saved_cases": 260,
+  "reset_checks": {
+    "legacy_hash_mismatch": 260
+  }
+}

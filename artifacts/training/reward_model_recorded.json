@@ -1,0 +1,24 @@
+{
+  "source_revision": "2d7ca3a729a90c8625a5c422f418303403365ec3",
+  "source_path": "docs/reward_model_training.md#5-training-run",
+  "status": "Recorded branch documentation; not independently recomputed from weights in the CPU report pass.",
+  "run": "/data/reward_model_runs/pudding_grid_329_robot_states_D9_L4_E128_T265_lr0.0001_ep100_bf16_num_1092_v2_20261130-104502",
+  "rows": [
+    {
+      "split": "validation",
+      "pairs": 4032,
+      "loss": 0.16,
+      "speed": 1.0,
+      "acceleration": 0.999,
+      "height": 1.0
+    },
+    {
+      "split": "test",
+      "pairs": 2016,
+      "loss": 0.163,
+      "speed": 1.0,
+      "acceleration": 0.998,
+      "height": 1.0
+    }
+  ]
+}

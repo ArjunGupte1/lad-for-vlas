@@ -1,0 +1,67 @@
+# FPL policy evaluation in the simulator (docs/fpl_model_training.md section 5): replay check, then every start x
+# prompt x seed. Runs on Modal (modal_eval_smoke.yaml, modal_eval.yaml): the policy needs a GPU and the simulator its
+# own Python environment. Run from the repo root: python -m src.fpl_model.eval_policy [--config-name NAME] [overrides]
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+policy:
+  # A policy saved by train_policy.py (<run>/final); evaluations go to <run>/eval/<output.subdir>/.
+  dir: /data/fpl_model_runs/pi05_fpl_pudding_grid_329_rm-68e8c608_n1092_lora16-32_H16_bs32_lr0.0001_steps11010_bf16_train900_v1_20261201-115604/final
+  device: cuda
+
+data:
+  data_root: /data/pudding_grid_329
+  manifest_file: generation/trajectories.jsonl
+  thresholds_file: fpl/ceb52dc4394c/thresholds.json   # tie thresholds of the reward model's pair export
+  mission: chocolate_pudding_114
+
+simulator:
+  python: /opt/sim/bin/python                          # the LIBERO-PeRM environment (eval image in modal_app.py)
+  upstream_root: /opt/libero_perm                      # LIBERO-PeRM checkout at the pinned commit
+  preference_pipeline_root: /workspace/preference_pipeline
+  mission_directory: LIBERO/dataset/series_1/perm_1_1/libero_114
+  camera_size: 256                                     # as the data generation
+  renderer: osmesa              # CPU; reproduces the data's images exactly (EGL on an H100: 1.9/255 mean error)
+  workers: 12                   # one CPU each; the server batches their requests
+
+server:
+  max_batch: 12                 # requests per forward pass
+  batch_wait_ms: 20             # how long the first request waits for others
+
+protocol:
+  starts: [start_000001, start_000002, start_000014, start_000000, start_000005, start_000010, start_000015]
+  held_out_starts: [start_000001, start_000002, start_000014]   # must equal the database's validation + test starts
+  prompt_sets: [fpl, single]     # of fpl, single, intermediate, pairs (eval_protocol.prompt_targets)
+  target: 0.9
+  intermediate_target: 0.5      # exact at the prompt's 1 decimal place
+  seeds: 5
+  max_steps: 400                # longest training trajectory: 265 steps
+  execute_steps: 8              # of the 16-step chunk, then re-plan (n_action_steps)
+  # The database pairs each frame with the action that produced it (the planner records env.step's observation with
+  # its action), so a chunk's first action is the one already executed: start at 1.
+  first_action_index: 1
+  videos_per_prompt: 1          # seeds below this get a video
+
+check:
+  # Replayed open-loop before the rollouts. Measured on Modal with OSMesa for this episode: start state error 3e-15,
+  # drift 7.6e-4 over 212 steps, same success step, first-frame pixel error 0 for both cameras, inputs exact.
+  replay_episode: chocolate_pudding_114/start_000014/reference
+  max_start_state_error: 1.0e-9   # max abs MuJoCo state difference after the first action
+  max_state_drift: 1.0e-2         # ... over the whole trajectory
+  max_render_error: 0.01          # mean abs pixel difference (0-255) of the first frame, per camera
+  max_input_error: 1.0e-6         # this server's pre-processing of the HDF5's first frame vs the database's frame
+
+rollouts: true                  # false: replay check only
+
+output:
+  subdir: full
+  launch_id: null
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false

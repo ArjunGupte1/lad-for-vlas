@@ -1,0 +1,21 @@
+# LIBERO-PeRM simulator environment for the FPL policy evaluation (/opt/sim in the eval image, see
+# src/fpl_model/modal_app.py): preference_pipeline/requirements-simulator.txt without the planner-only packages
+# (ompl, nltk), with headless OpenCV, CPU torch (libero.libero.utils imports it), PyOpenGL for rendering (3.1.10 as the
+# tested generation environment; 3.1.7 breaks robosuite's EGL context) and h5py.
+numpy==1.26.4
+mujoco==3.3.1
+robosuite==1.4.0
+scipy==1.13.1
+opencv-python-headless==4.11.0.86
+bddl==1.0.1
+gym==0.25.2
+matplotlib>=3.9,<4
+termcolor>=2,<4
+scikit-image==0.24.0
+future>=1,<2
+easydict>=1.13,<2
+cloudpickle>=2,<4
+pyyaml>=6,<7
+h5py>=3.10,<4
+PyOpenGL==3.1.10
+torch==2.6.0+cpu

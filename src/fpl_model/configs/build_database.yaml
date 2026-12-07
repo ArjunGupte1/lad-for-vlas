@@ -1,0 +1,38 @@
+# FPL policy database build. Local default: 2 trajectories of one start read from the Hub, for a quick check.
+# Modal runs use modal_smoke.yaml / modal_build.yaml.
+# Run from the repo root: python -m src.fpl_model.build_database data.scores_file=<scores.json> [overrides]
+defaults:
+  - _self_
+  - override hydra/job_logging: disabled
+  - override hydra/hydra_logging: disabled
+
+data:
+  # Canonical dataset: local path or hf://datasets/<repo>/<dir>.
+  data_root: hf://datasets/329H/329/pudding_grid_329
+  manifest_file: generation/trajectories.jsonl
+  # scores.json of the reward-model run whose scores label the trajectories (required).
+  scores_file: ???
+  start_ids: [start_000016]     # null = all starts
+  max_trajectories: 2           # null = all selected trajectories
+  num_read_threads: 2           # trajectories read and resized ahead of the writer
+
+database:
+  image_size: 224               # pi0.5 resolution; images are stored resized, as PNG
+  fps: 15                       # FPL's converter default
+  robot_type: panda
+  repo_namespace: local         # LeRobot repo_id prefix; the database is not pushed to the Hub
+  image_writer_threads: 2       # PNG encoding threads
+
+num_threads: 2                  # torch CPU threads (image resizing); keep below the core count on the laptop
+
+output:
+  root: outputs/fpl_trajectory_scores_db
+  staging_root: null            # local-disk folder to build in before copying to root (null = build in root)
+  launch_id: null               # set by the Modal launcher; names the database folder
+
+hydra:
+  run:
+    dir: .
+  output_subdir: null
+  job:
+    chdir: false

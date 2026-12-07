@@ -1,0 +1,17 @@
+# FPL policy stage (Dockerfile.lean.fpl, Modal runs); torch and torchvision are installed separately and pinned.
+# lerobot 0.4.4: PI05Policy, LeRobot dataset format v3.0; its torchvision >= 0.21 needs torch 2.6.
+lerobot==0.4.4
+# lerobot 0.4.4's PI05 needs its patched transformers (adaRMS norm in Gemma, transformers.models.siglip.check):
+# branch fix/lerobot_openpi of huggingface/transformers (4.53.3), pinned to a commit. PyPI's lerobot can't depend on it.
+transformers @ git+https://github.com/huggingface/transformers.git@dcddb970176382c0fcf4521b0c0e6fc15894dfe0
+peft==0.18.0
+accelerate==1.10.1
+# lerobot 0.4.4 needs wandb >= 0.24, < 0.25
+wandb==0.24.2
+numpy==2.2.6
+h5py==3.16.0
+hydra-core==1.3.2
+omegaconf==2.3.1
+python-dotenv==1.2.4
+# lerobot 0.4.4 and the patched transformers need huggingface_hub < 0.36 and < 1.0
+huggingface_hub==0.35.3
