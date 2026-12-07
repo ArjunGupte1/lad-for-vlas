@@ -231,9 +231,9 @@ The wrapper uses seed 32903, language-only LoRA, matched-noise teacher targets, 
 
 For the original step-zero parity and prompt-token checks on an L40S, use the bundled `parity.json` and `parity.npy`, set `PERM_TRAIN_ROOT` to the raw demonstrations, and add `--verify-init` to the training command. The regular cache-only replay still checks teacher-weight, normalization, and cache hashes. To rebuild the cache from the frozen design on a prepared GPU host, run `FPL_CHECKPOINT=... PERM_TRAIN_ROOT=... PYTHONPATH="$PWD:$PWD/vla_dpo" python -m distillation.overnight.cache "$BC_CACHE"`.
 
-For a checkpoint produced by this submission trainer, use `--resume PATH_TO_STEP_DIRECTORY` and set `--steps` to the desired absolute update count. Source hashes are part of the optimizer-state receipt. To resume the **original overnight Arm A** use the [archived Arm A training source](https://github.com/jt701/329H/tree/efcfe40af89784c79b4d5b4a8b9b3926c7292024/vla_dpo/distillation/overnight) with the matching recorded environment. For **paper inference**, load the archived native EMA at `distill-overnight-1203-v1/A/checkpoints/step-012600`; this requires no optimizer state. Allow hours of GPU time for a full training replay.
+To resume a checkpoint from this trainer, pass `--resume PATH_TO_STEP_DIRECTORY` and set `--steps` to the desired total update count. Resume checks the saved training-source hashes. Allow hours of GPU time for a full training replay. For inference, use the [published LAD checkpoint](https://huggingface.co/329H/pi-lad/tree/5c155bf018906f7be7d09d010117faaa4c5b54bb), which contains the Arm A EMA weights from step 12,600.
 
-**Archived Arm B experiment.** All reported LAD results use Arm A. Arm B added a loss every fourth update to match the teacher’s change in actions when one preference direction was flipped at the same observation. [Arm B training and comparison scripts](https://github.com/jt701/329H/tree/7305a9d8a450b2a69d094b1faf1e3425d69acd75/vla_dpo/distillation/overnight).
+**Archived Arm B experiment.** Arm B added a loss every fourth update to match the teacher’s change in actions when one preference direction was flipped at the same observation. All reported LAD results use Arm A.
 
 ### Experimental DPO
 
@@ -259,7 +259,7 @@ hf download 329H/329 --repo-type dataset \
 export PUDDING_TOY="$PWD/data/diagnostics/carry-speed"
 ```
 
-To replay, use the OpenPI Python environment with MLflow installed. Set `OPENPI_CHECKPOINT` to the converted PyTorch `pi05_base` directory containing its `source.json` and LIBERO normalization assets. The [original setup notes](https://github.com/jt701/329H/blob/175c8cc/vla_dpo/README.md) describe checkpoint preparation. Run both commands from the repository root using the same MLflow store. For the second command, set `ADAM_RUN_ID` to the run ID printed for **Adam, decay 0** by the first.
+To replay, use the OpenPI Python environment with MLflow installed. Set `OPENPI_CHECKPOINT` to the converted PyTorch `pi05_base` directory containing its `source.json` and LIBERO normalization assets. Run both commands from the repository root using the same MLflow store. For the second command, set `ADAM_RUN_ID` to the run ID printed for **Adam, decay 0** by the first.
 
 ```bash
 export MLFLOW_TRACKING_URI="file://$(pwd)/outputs/carry-diagnostic-mlruns"
